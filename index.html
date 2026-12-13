@@ -679,42 +679,18 @@
         </div>
 
         <div class="grid-3">
+
           <div class="yt-card">
             <div class="yt-box">
 
    <iframe width="560" height="315" src="https://www.youtube.com/embed/WTClwN5G6II?si=f79pNgyLfYOeZUta" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
    </div>
             <div class="yt-info">
-              <h4>Video ukázka #1</h4>
-              <p>Doplňte název a popis videa.</p>
+              <h4>Stavění roborů s dětmi</h4>
+              <p>U nás doma</p>
             </div>
           </div>
 
-          <div class="yt-card">
-            <div class="yt-box">
-              <div class="yt-placeholder mono">
-                <strong>[youtube_video_02]</strong>
-                <span>Sem vložte &lt;iframe&gt; z YouTube</span>
-              </div>
-            </div>
-            <div class="yt-info">
-              <h4>Video ukázka #2</h4>
-              <p>Doplňte název a popis videa.</p>
-            </div>
-          </div>
-
-          <div class="yt-card">
-            <div class="yt-box">
-              <div class="yt-placeholder mono">
-                <strong>[youtube_video_03]</strong>
-                <span>Sem vložte &lt;iframe&gt; z YouTube</span>
-              </div>
-            </div>
-            <div class="yt-info">
-              <h4>Video ukázka #3</h4>
-              <p>Doplňte název a popis videa.</p>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -731,7 +707,7 @@
             <ul class="meta-list">
               <li>📍 České Budějovice / Šindlovy Dvory</li>
               <li>📞 <a href="tel:+420737215927">+420 737 215 927</a></li>
-              <li>✉️ <a href="mailto:frantisek.navara@volny.cz">frantisek.navara@volny.cz</a></li>
+              <li>✉️ <span id="email-slot"></span></li>
               <li>🚗 Řidičský průkaz: sk. B</li>
             </ul>
           </div>
@@ -759,5 +735,19 @@
     Ing. František Návara · Specialista na kybernetickou bezpečnost, počítačové sítě a lektor
   </footer>
 
+  <script>
+  (function () {
+    const user = "frantisek.navara";
+    const domain = "volny.cz";
+    const addr = `${user}@${domain}`;
+    const slot = document.getElementById("email-slot");
+    if (slot) {
+      const a = document.createElement("a");
+      a.href = `mailto:${addr}`;
+      a.textContent = addr;
+      slot.replaceWith(a);
+    }
+  })();
+</script>
 </body>
 </html>
