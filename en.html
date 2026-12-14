@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ing. František Návara | Cybersecurity Specialist, Computer Networks & Lecturer</title>
+  <link rel="alternate" hreflang="cs" href="index.html" />
+  <link rel="alternate" hreflang="en" href="en.html" />
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const forcedLang = params.get("lang");
+      if (forcedLang === "en") {
+        localStorage.setItem("site_lang", "en");
+      } else if (forcedLang === "cs") {
+        localStorage.setItem("site_lang", "cs");
+        window.location.replace("index.html?lang=cs");
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      --black: #050608;
+      --surface: #0c0f15;
+      --surface-2: #121721;
+      --line: #1e2636;
+      --line-hi: #2d3a52;
+      --text: #e6edf3;
+      --muted: #9aa4b0;
+
+      /* Developer syntax-highlighting accents */
+      --c-cyan: #58a6ff;
+      --c-green: #3fb950;
+      --c-purple: #bc8cff;
+      --c-amber: #d29922;
+      --c-coral: #ff7b72;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 18px;
+      background-color: var(--black);
+      background-image:
+        radial-gradient(ellipse 70% 45% at 10% 0%, rgba(88, 166, 255, 0.08), transparent),
+        radial-gradient(ellipse 60% 40% at 90% 10%, rgba(188, 140, 255, 0.07), transparent);
+      color: var(--text);
+      line-height: 1.68;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    /* Top navigation bar */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(5, 6, 8, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.95rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.125rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .brand .prompt {
+      color: var(--c-green);
+    }
+
+    .brand .ext {
+      color: var(--c-cyan);
+    }
+
+    nav.nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.1rem;
+    }
+
+    nav.nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 0.25rem 0.4rem;
+      border-radius: 6px;
+      transition: color 0.18s, background 0.18s;
+    }
+
+    nav.nav a:hover {
+      color: var(--c-cyan);
+      background: rgba(88, 166, 255, 0.08);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-left: 0.35rem;
+      padding-left: 0.75rem;
+      border-left: 1px solid var(--line);
+    }
+
+    .lang-switch a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .lang-switch a.active {
+      color: var(--text);
+      background: var(--surface-2);
+      border-color: var(--line-hi);
+    }
+
+    .lang-switch a:hover {
+      color: var(--c-cyan);
+      border-color: var(--c-cyan);
+    }
+
+    .flag-icon {
+      width: 20px;
+      height: 14px;
+      border-radius: 2px;
+      display: inline-block;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.15);
+    }
+
+    /* Main container */
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2.25rem 1.75rem 3.75rem;
+      display: grid;
+      gap: 2.15rem;
+    }
+
+    /* Top hero banner */
+    section.hero-banner {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.9rem 2.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.25rem;
+    }
+
+    .hero-left {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-name {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--c-cyan);
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-title {
+      font-size: 1.725rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-about {
+      font-size: 1.0625rem;
+      color: var(--muted);
+    }
+
+    .hero-about-list {
+      list-style: none;
+      display: grid;
+      font-weight: 700;
+    }
+
+    .hero-photo {
+      flex: 0 0 auto;
+      width: 150px;
+      aspect-ratio: 4 / 4.3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--black);
+      border: 1px solid var(--line-hi);
+      margin-left: auto;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Content sections */
+    main.content {
+      display: grid;
+      gap: 2.15rem;
+    }
+
+    section.panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 2rem 2.25rem;
+    }
+
+    .panel-head {
+      margin-bottom: 1.45rem;
+    }
+
+    .panel-kicker {
+      font-size: 0.925rem;
+      color: var(--c-amber);
+      margin-bottom: 0.35rem;
+    }
+
+    section.panel h2 {
+      font-size: 1.625rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .panel-lead {
+      color: var(--muted);
+      font-size: 1.0625rem;
+      margin-top: 0.4rem;
+    }
+
+    .block-item {
+      padding: 1.35rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .block-item:first-of-type {
+      padding-top: 0.25rem;
+      border-top: none;
+    }
+
+    .block-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .block-top h3 {
+      font-size: 1.25rem;
+      color: var(--c-purple);
+    }
+
+    ul.code-bullets {
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    ul.code-bullets li {
+      position: relative;
+      padding-left: 1.3rem;
+    }
+
+    ul.code-bullets li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--c-cyan);
+      font-weight: 700;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .pill {
+      font-size: 0.925rem;
+      font-weight: 600;
+      padding: 0.28rem 0.7rem;
+      border-radius: 6px;
+      background: rgba(63, 185, 80, 0.12);
+      border: 1px solid rgba(63, 185, 80, 0.42);
+      color: var(--c-green);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .subcard {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.35rem;
+    }
+
+    .subcard h3 {
+      font-size: 1.15rem;
+      color: var(--c-purple);
+      margin-bottom: 0.7rem;
+    }
+
+    .lecture-photo-box {
+      margin-top: 1.35rem;
+      background: var(--surface-2);
+      border: 1px solid var(--line-hi);
+      border-radius: 12px;
+      padding: 1.1rem;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .lecture-photo-box img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      border: 1px solid var(--line);
+    }
+
+    .lecture-caption .label {
+      font-size: 0.925rem;
+      color: var(--c-amber);
+      margin-bottom: 0.3rem;
+    }
+
+    .lecture-caption p {
+      font-size: 1.025rem;
+      color: var(--muted);
+    }
+
+    /* YouTube slots */
+    .yt-card {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .yt-box {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: var(--black);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .yt-box iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .yt-info {
+      padding: 1rem 1.15rem;
+    }
+
+    .yt-info h4 {
+      font-size: 1.1rem;
+      color: var(--c-purple);
+      margin-bottom: 0.25rem;
+    }
+
+    .yt-info p {
+      font-size: 0.96rem;
+      color: var(--muted);
+    }
+
+    /* Bottom contact and website links section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    .meta-list {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+      font-size: 1.05rem;
+    }
+
+    .meta-list li {
+      color: var(--muted);
+    }
+
+    .meta-list a {
+      color: var(--c-cyan);
+      text-decoration: none;
+    }
+
+    .meta-list a:hover {
+      text-decoration: underline;
+    }
+
+    .link-stack {
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .ext-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 1.05rem;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--c-cyan);
+      text-decoration: none;
+      font-size: 1.025rem;
+      font-weight: 600;
+      transition: border-color 0.18s, transform 0.18s;
+    }
+
+    .ext-link:hover {
+      border-color: var(--c-cyan);
+      transform: translateX(3px);
+    }
+
+    .ext-link span.arr {
+      color: var(--c-amber);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1.5rem 2.5rem;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    @media (max-width: 780px) {
+      section.hero-banner {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        padding: 1.4rem;
+      }
+      .hero-photo {
+        margin-left: 0;
+        width: 128px;
+      }
+      .hero-title {
+        font-size: 1.45rem;
+      }
+      .lecture-photo-box {
+        grid-template-columns: 1fr;
+      }
+      .lang-switch {
+        margin-left: 0;
+        padding-left: 0;
+        border-left: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand mono" href="#top">
+        <span class="prompt">~/</span>navara<span class="ext">.dev</span>
+      </a>
+      <nav class="nav">
+        <a href="#corporate-skills">Corporate IT &amp; Security</a>
+        <a href="#education-skills">Teaching &amp; Training</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#videos">YouTube Videos</a>
+        <a href="#contact-links">Contact &amp; Websites</a>
+        <div class="lang-switch mono" aria-label="Language switcher">
+          <a href="index.html?lang=cs" title="Čeština">
+            <svg class="flag-icon" viewBox="0 0 30 20" aria-hidden="true">
+              <rect width="30" height="10" fill="#ffffff"/>
+              <rect y="10" width="30" height="10" fill="#d7141a"/>
+              <polygon points="0,0 15,10 0,20" fill="#11457e"/>
+            </svg>
+            <span>CZ</span>
+          </a>
+          <a href="en.html?lang=en" class="active" title="English">
+            <svg class="flag-icon" viewBox="0 0 60 30" aria-hidden="true">
+              <rect width="60" height="30" fill="#012169"/>
+              <path d="M0,0 L60,30 M60,0 L0,30" stroke="#ffffff" stroke-width="6"/>
+              <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3"/>
+              <path d="M30,0 v30 M0,15 h60" stroke="#ffffff" stroke-width="10"/>
+              <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
+            </svg>
+            <span>EN</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap" id="top">
+
+    <!-- TOP HERO BANNER -->
+    <section class="hero-banner">
+      <div class="hero-photo">
+        <img
+          src="fotky/profil.jpg"
+          alt="Ing. František Návara – Profile Photo"
+        />
+      </div>
+      <div class="hero-left">
+        <div class="hero-name">Ing. František Návara</div>
+        <h1 class="hero-title">Cybersecurity Specialist, Computer Networks &amp; Lecturer</h1>
+        <div class="hero-about">
+          <ul class="hero-about-list">
+            <li>University of West Bohemia in Pilsen – Faculty of Applied Sciences (Information &amp; Computer Technology)</li>
+            <li>Supplementary Pedagogical Studies (Teaching Qualification pursuant to Section 22 of Act No. 563/2004 Coll.)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+
+      <!-- 1. CORPORATE ENVIRONMENT SKILLS -->
+      <section class="panel" id="corporate-skills">
+        <div class="panel-head">
+          <div class="panel-kicker mono">// 01. ENTERPRISE INFRASTRUCTURE, NETWORKING, AUTOMATION &amp; DEVELOPMENT</div>
+          <h2>Corporate IT &amp; Infrastructure Expertise</h2>
+          <p class="panel-lead">
+            Technical expertise and hands-on experience in enterprise network and server administration, industrial automation, connectivity operations, and software development.
+          </p>
+        </div>
+
+        <div class="block-item">
+          <div class="block-top">
+            <h3>Server Administration, Active Directory, Networking &amp; Security</h3>
+          </div>
+          <ul class="code-bullets">
+            <li>Administration of Microsoft Windows Server, SQL, MySQL, and Exchange servers</li>
+            <li>Active Directory administration – managing users, computers, and access permissions</li>
+            <li>Administration and configuration of Mikrotik and Cisco routers</li>
+            <li>Firewall administration and configuration, encrypted IPSec site-to-site tunnels</li>
+            <li>Administration of ESET antivirus software, RA console, and Avast</li>
+            <li>TCP/IP configuration, DHCP, DNS, and VLAN networking</li>
+            <li>VPN and OpenVPN encrypted remote access</li>
+            <li>Cybersecurity awareness training for safe internet and corporate behavior (SoSafe)</li>
+          </ul>
+          <div class="pill-row mono">
+            <span class="pill">Windows Server</span>
+            <span class="pill">Active Directory</span>
+            <span class="pill">Mikrotik &amp; Cisco</span>
+            <span class="pill">IPSec / OpenVPN</span>
+            <span class="pill">ESET / SoSafe</span>
+          </div>
+        </div>
+
+        <div class="block-item">
+          <div class="block-top">
+            <h3>Virtualization, Backup, Endpoints &amp; Manufacturing Systems</h3>
+          </div>
+          <ul class="code-bullets">
+            <li>Virtualization platforms: Hyper-V, VirtualBox</li>
+            <li>Backup systems Acronis and Veeam, Synology NAS, Surveillance camera systems</li>
+            <li>Administration of 120 PCs and laptops, 20 printers and plotters, 15 label printers</li>
+            <li>Labeling software administration: Codesoft, FlexLabel</li>
+            <li>Administration of 20 Wi-Fi access points in various modes: AP, Client, Bridge, Repeater</li>
+            <li>Administration of 70 VoIP phones and 120 Android mobile devices</li>
+            <li>Administration of attendance, catering, and payroll systems</li>
+            <li>Production monitoring and machine utilization tracking systems</li>
+            <li>Implementation of manufacturing robotics and industrial automation</li>
+            <li>SAP client installation and consumables ordering in SAP</li>
+            <li>Deployment and administration of automated storage/retrieval crane software integrated with SAP</li>
+            <li>Deployment of supervisory monitoring software for hardening lines and neutralization lines</li>
+            <li>Training courses in Microsoft Office 365 / Office (Word, PowerPoint, Excel, pivot tables &amp; macros), ERP, and CRM</li>
+          </ul>
+        </div>
+
+        <div class="block-item">
+          <div class="block-top">
+            <h3>ISP Network Operations, Data Links, Software Development &amp; Finance</h3>
+          </div>
+          <ul class="code-bullets">
+            <li>Building and managing wireless, optical, and metallic links, network bridges, and VPNs</li>
+            <li>Configuration of Mikrotik and UBNT network devices, routers, firewalls, ADSL, VDSL, Wi-Fi, TCP/IP</li>
+            <li>Administration of data networks and POS terminals, structured cabling repairs, active/passive network hardware, and operator training</li>
+            <li>Programming in C++ (parser development), Paradox (accounting software), HTML, CSS, PHP, JavaScript, SQL, MySQL (meal ordering web app)</li>
+            <li>Double-entry bookkeeping</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 2. TEACHING & EDUCATION SKILLS -->
+      <section class="panel" id="education-skills">
+        <div class="panel-head">
+          <div class="panel-kicker mono">// 02. TEACHING, COURSES &amp; LECTURING</div>
+          <h2>Skills Applied in Education &amp; Training</h2>
+          <p class="panel-lead">
+            Subject-matter expertise applied in teaching programming, technical subjects, office productivity tools, and digital media.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="subcard">
+            <h3>Programming, Web &amp; Databases</h3>
+            <ul class="code-bullets">
+              <li>Scratch, Micro:bit – fundamentals of algorithms</li>
+              <li>Python, C++, Visual C++</li>
+              <li>HTML, CSS, JavaScript, PHP</li>
+              <li>Databases: MS Access, MySQL, SQL</li>
+            </ul>
+          </div>
+
+          <div class="subcard">
+            <h3>Hardware, Graphics, Video &amp; Office</h3>
+            <ul class="code-bullets">
+              <li>Digital electronics, robotics, Arduino</li>
+              <li>Raster and vector graphics: GIMP, Inkscape, FreeCAD</li>
+              <li>Digital photography, basics of animation, video editing</li>
+              <li>Word, Excel (all skill levels), copyright law</li>
+            </ul>
+          </div>
+
+          <div class="subcard">
+            <h3>Academic Subjects &amp; Courses</h3>
+            <ul class="code-bullets">
+              <li>Computer Science, Physics, Mathematics, and technical subjects</li>
+              <li>Life in the Digital Age and online safety</li>
+              <li>MS Excel and MS Windows training courses</li>
+              <li>Vocational education in informatics and computing</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lecture-photo-box">
+          <img
+            src="fotky/vyklad.jpg"
+            alt="Ing. František Návara during a lecture"
+          />
+          <div class="lecture-caption">
+            <div class="label mono">// lecturing &amp; instruction</div>
+            <p>
+              Hands-on instruction in programming and data processing during classes and training sessions.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. CERTIFICATES & LANGUAGES -->
+      <section class="panel" id="certificates">
+        <div class="panel-head">
+          <div class="panel-kicker mono">// 03. CERTIFICATES &amp; LANGUAGES</div>
+          <h2>Certificates, Courses &amp; Language Skills</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="subcard">
+            <h3>Certificates &amp; Courses</h3>
+            <ul class="code-bullets">
+              <li>ČSN EN ISO 9001:2009 – Quality Management Systems, Materials Management</li>
+              <li>Panduit Network Cabling</li>
+              <li>MS Windows Server – PVT</li>
+              <li>MS Windows Administration – Unipex</li>
+              <li>MS SQL – South Bohemian Chamber of Commerce, Globis s.r.o.</li>
+              <li>MS Windows Server – South Bohemian Chamber of Commerce, Globis s.r.o.</li>
+              <li>JavaScript – South Bohemian Chamber of Commerce, Globis s.r.o.</li>
+              <li>Microsoft Educator Academy</li>
+            </ul>
+          </div>
+
+          <div class="subcard">
+            <h3>Language Skills &amp; Certificates</h3>
+            <ul class="code-bullets">
+              <li>Czech (Native speaker)</li>
+              <li>English (B2 level – professional working proficiency)</li>
+              <li>Cambridge Centre – B2 level achieved</li>
+              <li>Intensive English Language Course</li>
+              <li>Cambridge ESOL International Certificate – B1</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. EMBEDDED YOUTUBE VIDEOS -->
+      <section class="panel" id="videos">
+        <div class="panel-head">
+          <div class="panel-kicker mono">// 04. YOUTUBE EMBED</div>
+          <h2>Videos</h2>
+        </div>
+
+        <div class="grid-3">
+
+          <div class="yt-card">
+            <div class="yt-box">
+              <iframe width="560" height="315" src="https://www.youtube.com/embed/WTClwN5G6II?si=f79pNgyLfYOeZUta" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="yt-info">
+              <h4>Building Robots with Kids</h4>
+              <p>At home</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 5. CONTACT & WEBSITES -->
+      <section class="panel" id="contact-links">
+        <div class="panel-head">
+          <div class="panel-kicker mono">// 05. CONTACT &amp; PROJECTS</div>
+          <h2>Contact Details &amp; Websites</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="subcard">
+            <h3>Contact Information</h3>
+            <ul class="meta-list">
+              <li>📍 České Budějovice / Šindlovy Dvory, Czech Republic</li>
+              <li>📞 <a href="tel:+420737215927">+420 737 215 927</a></li>
+              <li>✉️ <span id="email-slot"></span></li>
+              <li>🚗 Driving License: Category B</li>
+            </ul>
+          </div>
+
+          <div class="subcard">
+            <h3>Websites</h3>
+            <div class="link-stack mono">
+              <a class="ext-link" href="https://bazartip.cz" target="_blank" rel="noopener">
+                <span>bazartip.cz</span>
+                <span class="arr">-&gt;</span>
+              </a>
+              <a class="ext-link" href="https://reality.bazartip.cz" target="_blank" rel="noopener">
+                <span>reality.bazartip.cz</span>
+                <span class="arr">-&gt;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="mono">
+    Ing. František Návara · Cybersecurity Specialist, Computer Networks &amp; Lecturer
+  </footer>
+
+  <script>
+  (function () {
+    const user = "frantisek.navara";
+    const domain = "volny.cz";
+    const addr = `${user}@${domain}`;
+    const slot = document.getElementById("email-slot");
+    if (slot) {
+      const a = document.createElement("a");
+      a.href = `mailto:${addr}`;
+      a.textContent = addr;
+      slot.replaceWith(a);
+    }
+  })();
+</script>
+</body>
+</html>
