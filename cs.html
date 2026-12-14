@@ -110,7 +110,7 @@
     }
 
     .topbar-inner {
-      max-width: 1280px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0.95rem 1.75rem;
       display: flex;
@@ -204,24 +204,74 @@
 
     /* Hlavní kontejner */
     .wrap {
-      max-width: 1280px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 2.25rem 1.75rem 3.75rem;
       display: grid;
       gap: 2.15rem;
     }
 
-    /* Hlavní záhlaví nahoře */
+    /* Hlavní záhlaví nahoře: dokud nezmizí první číslo, hero-banner je přes celou šířku */
+    .hero-split {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      transition: gap 0.55s ease;
+    }
+
+    .hero-split.is-unlocked {
+      gap: 1rem;
+    }
+
     section.hero-banner {
       position: relative;
+      flex: 1 1 auto;
+      width: 100%;
+      min-width: 0;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 1.9rem 2.25rem;
+      padding: 1.5rem 2.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 2.25rem;
+      gap: 2.0rem;
+    }
+
+    aside.hero-side-panel {
+      flex: 0 0 auto;
+      min-width: 0;
+      max-width: 0;
+      padding: 0.7rem 0.3rem;
+      overflow: hidden;
+      background: var(--surface);
+      border: 0 solid transparent;
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        max-width 0.55s ease,
+        min-width 0.55s ease,
+        padding 0.55s ease,
+        opacity 0.55s ease,
+        border-color 0.55s ease,
+        box-shadow 0.55s ease;
+    }
+
+    aside.hero-side-panel.is-unlocked {
+      min-width: 112px;
+      max-width: 145px;
+      padding: 0.55rem 0.55rem;
+      border-width: 1px;
+      border-color: var(--line-hi);
+      opacity: 1;
+      pointer-events: auto;
+      box-shadow: 0 0 22px rgba(88, 166, 255, 0.14);
     }
 
     .hero-left {
@@ -273,32 +323,30 @@
       display: block;
     }
 
-    /* Spodní box na konci stránky: počasí i hex skóre v jednom řádku */
-    section.bottom-status-panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 1.15rem 1.75rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem 1.75rem;
-    }
-
+    /* Počasí v pravém panelu nahoře */
     .hero-weather {
-      display: inline-flex;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 0.7rem;
-      padding: 0.45rem 0.9rem;
+      justify-content: center;
+      text-align: center;
+      gap: 0.4rem;
+      padding: 0.65rem 0.4rem;
       background: var(--surface-2);
       border: 1px solid var(--line);
-      border-radius: 10px;
+      border-radius: 9px;
+      transition: box-shadow 0.6s ease, border-color 0.6s ease;
+    }
+
+    aside.hero-side-panel.is-unlocked .hero-weather {
+      border-color: rgba(88, 166, 255, 0.35);
+      box-shadow: 0 0 12px rgba(88, 166, 255, 0.14);
     }
 
     .hero-weather-icon {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
@@ -306,65 +354,77 @@
     }
 
     .hero-weather-icon svg {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       display: block;
     }
 
     .hero-weather-data {
-      display: inline-flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      line-height: 1.2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.15;
     }
 
     .hero-weather-city {
-      font-size: 0.85rem;
+      font-size: 0.68rem;
       color: var(--muted);
     }
 
     .hero-weather-temp {
-      font-size: 1.08rem;
+      font-size: 1.1rem;
       font-weight: 700;
       color: var(--text);
     }
 
     .hero-weather-desc {
-      font-size: 0.88rem;
+      font-size: 0.7rem;
       color: var(--muted);
+      margin-top: 0.1rem;
     }
 
-    /* Hexadecimální skóre zvlášť pro každou barvu v jednom řádku */
+    /* Hexadecimální skóre zvlášť pro každou barvu */
     .hex-score-box {
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.45rem 0.95rem;
-      padding: 0.45rem 0.9rem;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.08rem;
+      padding: 0.2rem 0.2rem;
       background: var(--surface-2);
       border: 1px solid var(--line);
-      border-radius: 10px;
+      border-radius: 9px;
+      transition: box-shadow 0.6s ease, border-color 0.6s ease;
+    }
+
+    aside.hero-side-panel.is-unlocked .hex-score-box {
+      border-color: rgba(188, 140, 255, 0.35);
+      box-shadow: 0 0 12px rgba(188, 140, 255, 0.14);
     }
 
     .hex-score-title {
-      font-size: 0.82rem;
+      font-size: 0.68rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--muted);
-      font-weight: 700;
+      text-align: center;
+      margin-bottom: 0rem;
     }
 
     .hex-score-row {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 0.38rem;
-      font-size: 0.95rem;
+      justify-content: space-between;
+      gap: 0.35rem;
+      font-size: 1.05rem;
       line-height: 1.1;
       font-weight: 700;
-      padding: 0.12rem 0.35rem;
-      border-radius: 6px;
-      transition: transform 0.18s ease, background 0.18s ease;
+      padding: 0.04rem 0.25rem;
+      border-radius: 5px;
+      transition: transform 0.18s ease, background 0.18s ease, text-shadow 0.5s ease;
+    }
+
+    aside.hero-side-panel.is-unlocked .hex-score-row {
+      text-shadow: 0 0 8px currentColor;
     }
 
     .hex-score-row.is-bumped {
@@ -373,8 +433,8 @@
     }
 
     .hex-score-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       flex-shrink: 0;
       box-shadow: 0 0 6px currentColor;
@@ -456,7 +516,7 @@
     }
 
     .panel-kicker {
-      font-size: 0.925rem;
+      font-size: 1.1rem;
       color: var(--c-amber);
       margin-bottom: 0.35rem;
     }
@@ -469,7 +529,7 @@
 
     .panel-lead {
       color: var(--muted);
-      font-size: 1.0625rem;
+      font-size: 1.15rem;
       margin-top: 0.4rem;
     }
 
@@ -501,7 +561,7 @@
       list-style: none;
       display: grid;
       gap: 0.5rem;
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       color: var(--text);
     }
 
@@ -526,7 +586,7 @@
     }
 
     .pill {
-      font-size: 0.925rem;
+      font-size: 1.1rem;
       font-weight: 600;
       padding: 0.28rem 0.7rem;
       border-radius: 6px;
@@ -581,13 +641,13 @@
     }
 
     .lecture-caption .label {
-      font-size: 0.925rem;
+      font-size: 1.1rem;
       color: var(--c-amber);
       margin-bottom: 0.3rem;
     }
 
     .lecture-caption p {
-      font-size: 1.025rem;
+      font-size: 1.1rem;
       color: var(--muted);
     }
 
@@ -626,7 +686,7 @@
     }
 
     .yt-info p {
-      font-size: 0.96rem;
+      font-size: 1.1rem;
       color: var(--muted);
     }
 
@@ -642,7 +702,7 @@
       list-style: none;
       display: grid;
       gap: 0.65rem;
-      font-size: 1.05rem;
+      font-size: 1.1rem;
     }
 
     .meta-list li {
@@ -673,7 +733,7 @@
       border: 1px solid var(--line);
       color: var(--c-cyan);
       text-decoration: none;
-      font-size: 1.025rem;
+      font-size: 1.1rem;
       font-weight: 600;
       transition: border-color 0.18s, transform 0.18s;
     }
@@ -691,12 +751,47 @@
       text-align: center;
       padding: 1.5rem 1.5rem 2.5rem;
       color: var(--muted);
-      font-size: 0.96rem;
+      font-size: 1.1rem;
     }
 
     @media (max-width: 980px) {
-      section.bottom-status-panel {
-        justify-content: flex-start;
+      .hero-split {
+        flex-direction: column;
+      }
+      aside.hero-side-panel {
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+      }
+      aside.hero-side-panel.is-unlocked {
+        max-width: none;
+        max-height: 260px;
+        width: 100%;
+        padding: 0.7rem 0.65rem;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .hero-weather {
+        width: auto;
+        flex-direction: row;
+        text-align: left;
+        gap: 0.55rem;
+        padding: 0.45rem 0.7rem;
+      }
+      .hero-weather-data {
+        align-items: flex-start;
+      }
+      .hex-score-box {
+        width: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem 0.7rem;
+        padding: 0.45rem 0.7rem;
+      }
+      .hex-score-title {
+        margin-bottom: 0;
       }
     }
 
@@ -735,7 +830,7 @@
         <a href="#firemni-znalosti">Znalosti z firemního prostředí</a>
         <a href="#skolstvi-znalosti">Znalosti uplatněné ve školství</a>
         <a href="#certifikaty">Certifikáty</a>
-        <a href="#videa">YouTube videa</a>
+        <a href="#videa">Videa</a>
         <a href="#kontakt-odkazy">Kontakty a weby</a>
         <div class="lang-switch mono" aria-label="Výběr jazyka">
           <a href="cs.html?lang=cs" class="active" title="Čeština">
@@ -763,7 +858,8 @@
 
   <div class="wrap" id="top">
 
-    <!-- HLAVIČKA NAHOŘE -->
+    <!-- HLAVIČKA NAHOŘE + POČASÍ A HEX SKÓRE VPRAVO -->
+    <div class="hero-split" id="hero-split">
     <section class="hero-banner">
       <div class="hero-photo">
         <img
@@ -782,6 +878,37 @@
         </div>
       </div>
     </section>
+    <aside class="hero-side-panel" id="hero-side-panel" aria-label="Počasí a hexadecimální skóre">
+      <div class="hero-weather mono" id="hero-weather" title="České Budějovice">
+        <span class="hero-weather-icon" id="weather-icon" aria-hidden="true"></span>
+        <span class="hero-weather-data">
+          <span class="hero-weather-temp" id="weather-temp">--°C</span>
+        </span>
+      </div>
+      <div class="hex-score-box mono" id="hex-score-box">
+        <div class="hex-score-row" data-color="#58a6ff" style="color: #58a6ff;">
+          <span class="hex-score-dot" style="background: #58a6ff; color: #58a6ff;"></span>
+          <span class="hex-score-val" id="hex-score-0">0x0</span>
+        </div>
+        <div class="hex-score-row" data-color="#3fb950" style="color: #3fb950;">
+          <span class="hex-score-dot" style="background: #3fb950; color: #3fb950;"></span>
+          <span class="hex-score-val" id="hex-score-1">0x0</span>
+        </div>
+        <div class="hex-score-row" data-color="#bc8cff" style="color: #bc8cff;">
+          <span class="hex-score-dot" style="background: #bc8cff; color: #bc8cff;"></span>
+          <span class="hex-score-val" id="hex-score-2">0x0</span>
+        </div>
+        <div class="hex-score-row" data-color="#d29922" style="color: #d29922;">
+          <span class="hex-score-dot" style="background: #d29922; color: #d29922;"></span>
+          <span class="hex-score-val" id="hex-score-3">0x0</span>
+        </div>
+        <div class="hex-score-row" data-color="#ff7b72" style="color: #ff7b72;">
+          <span class="hex-score-dot" style="background: #ff7b72; color: #ff7b72;"></span>
+          <span class="hex-score-val" id="hex-score-4">0x0</span>
+        </div>
+      </div>
+    </aside>
+    </div>
     <!-- HLAVNÍ OBSAH -->
     <main class="content">
 
@@ -1002,40 +1129,6 @@
 
     </main>
 
-    <!-- POČASÍ A HEX SKÓRE NA KONCI STRÁNKY V ŘÁDKU -->
-    <section class="bottom-status-panel" aria-label="Počasí a hexadecimální skóre">
-      <div class="hero-weather mono" id="hero-weather" title="České Budějovice">
-        <span class="hero-weather-icon" id="weather-icon" aria-hidden="true"></span>
-        <span class="hero-weather-data">
-          <span class="hero-weather-city">České Budějovice</span>
-          <span class="hero-weather-temp" id="weather-temp">--°C</span>
-          <span class="hero-weather-desc" id="weather-desc">Načítám...</span>
-        </span>
-      </div>
-      <div class="hex-score-box mono" id="hex-score-box">
-        <span class="hex-score-title">HEX SKÓRE:</span>
-        <span class="hex-score-row" data-color="#58a6ff" style="color: #58a6ff;">
-          <span class="hex-score-dot" style="background: #58a6ff; color: #58a6ff;"></span>
-          <span class="hex-score-val" id="hex-score-0">0x0</span>
-        </span>
-        <span class="hex-score-row" data-color="#3fb950" style="color: #3fb950;">
-          <span class="hex-score-dot" style="background: #3fb950; color: #3fb950;"></span>
-          <span class="hex-score-val" id="hex-score-1">0x0</span>
-        </span>
-        <span class="hex-score-row" data-color="#bc8cff" style="color: #bc8cff;">
-          <span class="hex-score-dot" style="background: #bc8cff; color: #bc8cff;"></span>
-          <span class="hex-score-val" id="hex-score-2">0x0</span>
-        </span>
-        <span class="hex-score-row" data-color="#d29922" style="color: #d29922;">
-          <span class="hex-score-dot" style="background: #d29922; color: #d29922;"></span>
-          <span class="hex-score-val" id="hex-score-3">0x0</span>
-        </span>
-        <span class="hex-score-row" data-color="#ff7b72" style="color: #ff7b72;">
-          <span class="hex-score-dot" style="background: #ff7b72; color: #ff7b72;"></span>
-          <span class="hex-score-val" id="hex-score-4">0x0</span>
-        </span>
-      </div>
-    </section>
   </div>
 
   <footer class="mono">
@@ -1060,8 +1153,7 @@
   (function () {
     const iconEl = document.getElementById("weather-icon");
     const tempEl = document.getElementById("weather-temp");
-    const descEl = document.getElementById("weather-desc");
-    if (!iconEl || !tempEl || !descEl) return;
+    if (!iconEl || !tempEl) return;
 
       const labels = {
         clearDay: "Jasno",
@@ -1236,11 +1328,9 @@
         }
         const info = interpretWeather(cur.weather_code, cur.is_day);
         renderWeatherIcon(info.kind);
-        descEl.textContent = info.text;
       })
       .catch(() => {
         renderWeatherIcon("cloudy");
-        descEl.textContent = labels.cloudy;
       });
   })();
   </script>
@@ -1430,6 +1520,14 @@
         el.classList.remove("is-hovered");
         el.classList.add("is-dismissed");
         addColorScore(drop.colorIndex);
+        // Rozbalení a rozsvícení panelu počasí a skóre až poté, co kliknutí nechá zmizet číslo
+        setTimeout(() => {
+          const heroSplit = document.getElementById("hero-split");
+          const sidePanel = document.getElementById("hero-side-panel");
+          if (heroSplit) heroSplit.classList.add("is-unlocked");
+          if (sidePanel) sidePanel.classList.add("is-unlocked");
+          resetAutoCloseTimer();
+        }, 450);
       });
 
       spawnAtTop(drop, initialBounds, i);
@@ -1481,6 +1579,17 @@
       }
 
       requestAnimationFrame(frame);
+    }
+
+    let autoCloseTimer = null;
+    function resetAutoCloseTimer() {
+      if (autoCloseTimer) clearTimeout(autoCloseTimer);
+      autoCloseTimer = setTimeout(() => {
+        const heroSplit = document.getElementById("hero-split");
+        const sidePanel = document.getElementById("hero-side-panel");
+        if (heroSplit) heroSplit.classList.remove("is-unlocked");
+        if (sidePanel) sidePanel.classList.remove("is-unlocked");
+      }, 8000);
     }
 
     window.addEventListener("resize", () => {
