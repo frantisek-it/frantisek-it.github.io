@@ -75,6 +75,28 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
+    /* Postranní padající hexadecimální čísla ve volném prostoru */
+    .hex-rain-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .hex-drop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      user-select: none;
+      pointer-events: none;
+      white-space: nowrap;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-shadow: 0 0 10px rgba(88, 166, 255, 0.14);
+      will-change: transform, opacity;
+    }
+
     /* Horní navigační lišta */
     header.topbar {
       position: sticky;
@@ -825,6 +847,179 @@
       slot.replaceWith(a);
     }
   })();
-</script>
+  </script>
+  <script>
+  (function () {
+    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    const wrapEl = document.querySelector(".wrap");
+    if (!wrapEl) return;
+
+    const rootStyles = getComputedStyle(document.documentElement);
+    const palette = [
+      rootStyles.getPropertyValue("--c-cyan").trim() || "#58a6ff",
+      rootStyles.getPropertyValue("--c-green").trim() || "#3fb950",
+      rootStyles.getPropertyValue("--c-purple").trim() || "#bc8cff",
+      rootStyles.getPropertyValue("--c-amber").trim() || "#d29922",
+      rootStyles.getPropertyValue("--c-coral").trim() || "#ff7b72"
+    ];
+
+    const layer = document.createElement("div");
+    layer.className = "hex-rain-layer mono";
+    layer.setAttribute("aria-hidden", "true");
+    document.body.prepend(layer);
+
+    const drops = [];
+    const count = 26;
+
+function getSideBounds() {
+      const rect = wrapEl.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const topMin = (document.querySelector("header.topbar")?.getBoundingClientRect().bottom || 64) + 8;
+      const outerMargin = 6;
+      const contentGap = -16; // zasáhne do vnějšího paddingu .wrap, takže doletí až těsně k rámečkům karet
+
+      const leftStart = outerMargin;
+      const leftWidth = (rect.left - contentGap) - leftStart;
+
+      const rightStart = rect.right + contentGap;
+      const rightWidth = (vw - outerMargin) - rightStart;
+
+      return {
+        vh,
+        topMin,
+        left: leftWidth >= 28 ? { start: leftStart, width: leftWidth } : null,
+        right: rightWidth >= 28 ? { start: rightStart, width: rightWidth } : null
+      };
+    }
+
+    function randomHexValue() {
+      const digits = Math.random() < 0.55 ? 4 : (Math.random() < 0.75 ? 3 : 2);
+      const maxVal = Math.pow(16, digits);
+      const minVal = Math.pow(16, digits - 1);
+      return {
+        val: Math.floor(minVal + Math.random() * (maxVal - minVal)),
+        digits,
+        prefix: Math.random() < 0.7 ? "0x" : "#"
+      };
+    }
+
+    function formatHex(drop) {
+      const raw = drop.val.toString(16).toUpperCase().padStart(drop.digits, "0");
+      return drop.prefix + raw;
+    }
+
+    function resetDrop(drop, bounds, randomInitialY) {
+      const availableSides = [];
+      if (bounds.left) availableSides.push("left");
+      if (bounds.right) availableSides.push("right");
+
+      if (availableSides.length === 0) {
+        drop.active = false;
+        drop.el.style.opacity = "0";
+        return;
+      }
+
+      drop.active = true;
+      const side = availableSides[Math.floor(Math.random() * availableSides.length)];
+      const zone = side === "left" ? bounds.left : bounds.right;
+
+const fontSize = Math.round((13 + Math.random() * 6) * 1.2);
+      drop.el.style.fontSize = fontSize + "px";
+      drop.el.style.color = palette[Math.floor(Math.random() * palette.length)];
+      drop.el.style.opacity = (0.28 + Math.random() * 0.42).toFixed(2);
+
+      const spec = randomHexValue();
+      drop.val = spec.val;
+      drop.digits = spec.digits;
+      drop.prefix = spec.prefix;
+      drop.minVal = Math.pow(16, spec.digits - 1);
+      drop.maxVal = Math.pow(16, spec.digits) - 1;
+      drop.el.textContent = formatHex(drop);
+
+      const estTextWidth = fontSize * (drop.digits + drop.prefix.length) * 0.62;
+      const usableWidth = Math.max(12, zone.width - estTextWidth);
+      drop.x = zone.start + Math.random() * usableWidth;
+
+      const spanHeight = Math.max(120, bounds.vh - bounds.topMin);
+      drop.y = randomInitialY
+        ? bounds.topMin + Math.random() * spanHeight
+        : bounds.topMin - 24 - Math.random() * 140;
+
+      drop.speed = 24 + Math.random() * 58;
+      drop.stepDir = Math.random() < 0.85 ? -1 : 1;
+      drop.tickInterval = 0.14 + Math.random() * 0.36;
+      drop.tickAccum = Math.random() * drop.tickInterval;
+      drop.driftPhase = Math.random() * Math.PI * 2;
+      drop.driftAmp = 1 + Math.random() * 3.5;
+
+      drop.el.style.transform = `translate3d(${drop.x.toFixed(1)}px, ${drop.y.toFixed(1)}px, 0)`;
+    }
+
+    const initialBounds = getSideBounds();
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement("span");
+      el.className = "hex-drop";
+      layer.appendChild(el);
+      const drop = { el, active: true };
+      resetDrop(drop, initialBounds, true);
+      drops.push(drop);
+    }
+
+    let lastTime = performance.now();
+    function frame(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      const bounds = getSideBounds();
+      for (let i = 0; i < drops.length; i++) {
+        const d = drops[i];
+        if (!bounds.left && !bounds.right) {
+          d.el.style.opacity = "0";
+          continue;
+        }
+        if (!d.active) {
+          resetDrop(d, bounds, true);
+        }
+
+        d.y += d.speed * dt;
+        d.driftPhase += dt * 1.6;
+        const swayX = Math.sin(d.driftPhase) * d.driftAmp;
+
+        d.tickAccum += dt;
+        if (d.tickAccum >= d.tickInterval) {
+          d.tickAccum %= d.tickInterval;
+          const delta = Math.random() < 0.75 ? 1 : (1 + Math.floor(Math.random() * 3));
+          d.val += d.stepDir * delta;
+          if (d.val < d.minVal) {
+            d.val = d.maxVal;
+          } else if (d.val > d.maxVal) {
+            d.val = d.minVal;
+          }
+          d.el.textContent = formatHex(d);
+        }
+
+        if (d.y > bounds.vh + 24) {
+          resetDrop(d, bounds, false);
+        } else {
+          d.el.style.transform = `translate3d(${(d.x + swayX).toFixed(1)}px, ${d.y.toFixed(1)}px, 0)`;
+        }
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    window.addEventListener("resize", () => {
+      const b = getSideBounds();
+      for (let i = 0; i < drops.length; i++) {
+        resetDrop(drops[i], b, true);
+      }
+    });
+
+    requestAnimationFrame(frame);
+  })();
+  </script>
 </body>
 </html>
