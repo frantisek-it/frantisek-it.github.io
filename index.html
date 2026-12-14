@@ -10,11 +10,11 @@
     (function () {
       const params = new URLSearchParams(window.location.search);
       const forcedLang = params.get("lang");
-      if (forcedLang === "en") {
-        localStorage.setItem("site_lang", "en");
-      } else if (forcedLang === "cs") {
+      if (forcedLang === "cs") {
         localStorage.setItem("site_lang", "cs");
         window.location.replace("cs.html?lang=cs");
+      } else if (forcedLang === "en") {
+        localStorage.setItem("site_lang", "en");
       }
     })();
   </script>
@@ -28,7 +28,7 @@
       --text: #e6edf3;
       --muted: #9aa4b0;
 
-      /* Developer syntax-highlighting accents */
+      /* Programátorské akcenty (syntax highlighting) */
       --c-cyan: #58a6ff;
       --c-green: #3fb950;
       --c-purple: #bc8cff;
@@ -62,7 +62,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
-    /* Side falling hexadecimal numbers in free space */
+    /* Postranní padající hexadecimální čísla ve volném prostoru */
     .hex-rain-layer {
       position: fixed;
       inset: 0;
@@ -76,15 +76,30 @@
       top: 0;
       left: 0;
       user-select: none;
-      pointer-events: none;
+      pointer-events: auto;
+      cursor: pointer;
       white-space: nowrap;
       font-weight: 600;
       letter-spacing: 0.04em;
-      text-shadow: 0 0 10px rgba(88, 166, 255, 0.14);
-      will-change: transform, opacity;
+      text-shadow: 0 0 10px rgba(88, 166, 255, 0.22);
+      transition: filter 0.85s ease, opacity 0.55s ease, transform 0.18s ease;
+      will-change: transform, opacity, filter;
     }
 
-    /* Top navigation bar */
+    .hex-drop.is-hovered {
+      opacity: 1 !important;
+      filter: brightness(1.45) drop-shadow(0 0 8px currentColor);
+      transition: filter 1.15s ease-in-out, opacity 0.85s ease-in-out, transform 0.25s ease-out;
+      z-index: 6;
+    }
+
+    .hex-drop.is-dismissed {
+      opacity: 0 !important;
+      pointer-events: none;
+      transition: opacity 1.15s ease-out, filter 1.15s ease-out;
+    }
+
+    /* Horní navigační lišta */
     header.topbar {
       position: sticky;
       top: 0;
@@ -187,7 +202,7 @@
       box-shadow: 0 0 0 1px rgba(255,255,255,0.15);
     }
 
-    /* Main container */
+    /* Hlavní kontejner */
     .wrap {
       max-width: 1280px;
       margin: 0 auto;
@@ -196,8 +211,9 @@
       gap: 2.15rem;
     }
 
-    /* Top hero banner */
+    /* Hlavní záhlaví nahoře */
     section.hero-banner {
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
@@ -257,7 +273,172 @@
       display: block;
     }
 
-    /* Content sections */
+    /* Spodní box na konci stránky: počasí i hex skóre v jednom řádku */
+    section.bottom-status-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem 1.75rem;
+    }
+
+    .hero-weather {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.45rem 0.9rem;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .hero-weather-icon {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-weather-icon svg {
+      width: 32px;
+      height: 32px;
+      display: block;
+    }
+
+    .hero-weather-data {
+      display: inline-flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .hero-weather-city {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .hero-weather-temp {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .hero-weather-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Hexadecimální skóre zvlášť pro každou barvu v jednom řádku */
+    .hex-score-box {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.95rem;
+      padding: 0.45rem 0.9rem;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .hex-score-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .hex-score-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      font-size: 0.95rem;
+      line-height: 1.1;
+      font-weight: 700;
+      padding: 0.12rem 0.35rem;
+      border-radius: 6px;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .hex-score-row.is-bumped {
+      transform: scale(1.1);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .hex-score-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 0 6px currentColor;
+    }
+
+    .hex-score-val {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Jemné zvětšení všech hesel, nadpisů a vět při přejetí myší (hover) */
+    .hero-name,
+    .hero-title,
+    .hero-about-list li,
+    .panel-kicker,
+    section.panel h2,
+    .panel-lead,
+    .block-top h3,
+    .subcard h3,
+    ul.code-bullets li,
+    .pill,
+    .lecture-caption .label,
+    .lecture-caption p,
+    .yt-info h4,
+    .yt-info p,
+    .meta-list li,
+    .hero-weather-city,
+    .hero-weather-temp,
+    .hero-weather-desc,
+    .hex-score-title,
+    .hex-score-row,
+    footer {
+      transition: transform 0.2s ease, color 0.2s ease;
+      transform-origin: left center;
+    }
+
+    .hero-name:hover,
+    .hero-title:hover,
+    .hero-about-list li:hover,
+    .panel-kicker:hover,
+    section.panel h2:hover,
+    .panel-lead:hover,
+    .block-top h3:hover,
+    .subcard h3:hover,
+    ul.code-bullets li:hover,
+    .lecture-caption .label:hover,
+    .lecture-caption p:hover,
+    .yt-info h4:hover,
+    .yt-info p:hover,
+    .meta-list li:hover {
+      transform: scale(1.022);
+    }
+
+    .pill:hover,
+    .hero-weather-city:hover,
+    .hero-weather-temp:hover,
+    .hero-weather-desc:hover,
+    .hex-score-title:hover,
+    .hex-score-row:hover,
+    footer:hover {
+      transform-origin: center center;
+      transform: scale(1.045);
+    }
+
+    /* Sekce obsahu */
     main.content {
       display: grid;
       gap: 2.15rem;
@@ -410,7 +591,7 @@
       color: var(--muted);
     }
 
-    /* YouTube slots */
+    /* YouTube sloty */
     .yt-card {
       background: var(--surface-2);
       border: 1px solid var(--line);
@@ -449,7 +630,7 @@
       color: var(--muted);
     }
 
-    /* Bottom contact and website links section */
+    /* Spodní sekce kontaktů a odkazů na weby */
     .contact-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -513,6 +694,12 @@
       font-size: 0.96rem;
     }
 
+    @media (max-width: 980px) {
+      section.bottom-status-panel {
+        justify-content: flex-start;
+      }
+    }
+
     @media (max-width: 780px) {
       section.hero-banner {
         flex-direction: column-reverse;
@@ -545,12 +732,12 @@
         <span class="prompt">~/</span>navara<span class="ext">.dev</span>
       </a>
       <nav class="nav">
-        <a href="#corporate-skills">Corporate IT &amp; Security</a>
-        <a href="#education-skills">Teaching &amp; Training</a>
-        <a href="#certificates">Certificates</a>
-        <a href="#videos">YouTube Videos</a>
-        <a href="#contact-links">Contact &amp; Websites</a>
-        <div class="lang-switch mono" aria-label="Language switcher">
+        <a href="#firemni-znalosti">Corporate IT &amp; Infrastructure</a>
+        <a href="#skolstvi-znalosti">Teaching &amp; Training</a>
+        <a href="#certifikaty">Certificates</a>
+        <a href="#videa">YouTube Videos</a>
+        <a href="#kontakt-odkazy">Contact &amp; Websites</a>
+        <div class="lang-switch mono" aria-label="Výběr jazyka">
           <a href="cs.html?lang=cs" title="Čeština">
             <svg class="flag-icon" viewBox="0 0 30 20" aria-hidden="true">
               <rect width="30" height="10" fill="#ffffff"/>
@@ -576,12 +763,12 @@
 
   <div class="wrap" id="top">
 
-    <!-- TOP HERO BANNER -->
+    <!-- HLAVIČKA NAHOŘE -->
     <section class="hero-banner">
       <div class="hero-photo">
         <img
           src="fotky/profil.jpg"
-          alt="Ing. František Návara – Profile Photo"
+          alt="Ing. František Návara – profilová fotografie"
         />
       </div>
       <div class="hero-left">
@@ -589,21 +776,20 @@
         <h1 class="hero-title">Cybersecurity Specialist, Computer Networks &amp; Lecturer</h1>
         <div class="hero-about">
           <ul class="hero-about-list">
-            <li>University of West Bohemia in Pilsen – Faculty of Applied Sciences (Information &amp; Computer Technology)</li>
-            <li>Supplementary Pedagogical Studies (Teaching Qualification pursuant to Section 22 of Act No. 563/2004 Coll.)</li>
+            <li>University of West Bohemia in Pilsen – Faculty of Applied Sciences (ICT)</li>
+            <li>Supplementary Pedagogical Studies (Act No. 563/2004 Coll., Sec. 22)</li>
           </ul>
         </div>
       </div>
     </section>
-
-    <!-- MAIN CONTENT -->
+    <!-- HLAVNÍ OBSAH -->
     <main class="content">
 
-      <!-- 1. CORPORATE ENVIRONMENT SKILLS -->
-      <section class="panel" id="corporate-skills">
+      <!-- 1. ZNALOSTI Z FIREMNÍHO PROSTŘEDÍ -->
+      <section class="panel" id="firemni-znalosti">
         <div class="panel-head">
-          <div class="panel-kicker mono">// 01. ENTERPRISE INFRASTRUCTURE, NETWORKING, AUTOMATION &amp; DEVELOPMENT</div>
-          <h2>Corporate IT &amp; Infrastructure Expertise</h2>
+          <div class="panel-kicker mono">// 01. ENTERPRISE INFRASTRUCTURE, NETWORKING, AUTOMATION & DEVELOPMENT</div>
+          <h2>Corporate IT &amp; Infrastructure</h2>
           <p class="panel-lead">
             Technical expertise and hands-on experience in enterprise network and server administration, industrial automation, connectivity operations, and software development.
           </p>
@@ -611,17 +797,17 @@
 
         <div class="block-item">
           <div class="block-top">
-            <h3>Server Administration, Active Directory, Networking &amp; Security</h3>
+            <h3>Správa serverů, Active Directory, sítí a bezpečnosti</h3>
           </div>
           <ul class="code-bullets">
-            <li>Administration of Microsoft Windows Server, SQL, MySQL, and Exchange servers</li>
-            <li>Active Directory administration – managing users, computers, and access permissions</li>
-            <li>Administration and configuration of Mikrotik and Cisco routers</li>
-            <li>Firewall administration and configuration, encrypted IPSec site-to-site tunnels</li>
-            <li>Administration of ESET antivirus software, RA console, and Avast</li>
-            <li>TCP/IP configuration, DHCP, DNS, and VLAN networking</li>
-            <li>VPN and OpenVPN encrypted remote access</li>
-            <li>Cybersecurity awareness training for safe internet and corporate behavior (SoSafe)</li>
+            <li>Správa serverů Microsoft Windows Server, SQL, MySQL a Exchange</li>
+            <li>Správa Active Directory – správa uživatelů, počítačů, nastavování oprávnění</li>
+            <li>Správa a konfigurace routerů Mikrotik, Cisco</li>
+            <li>Správa a konfigurace firewallu, šifrované kanály IPSec mezi pobočkami</li>
+            <li>Správa antivirového software ESET, RA konzole, Avast</li>
+            <li>Znalost TCP/IP konfigurace, DHCP, DNS, VLAN</li>
+            <li>VPN, OpenVPN vzdálené šifrované připojení</li>
+            <li>Školení bezpečného chování na internetu a ve firemním prostředí (SoSafe)</li>
           </ul>
           <div class="pill-row mono">
             <span class="pill">Windows Server</span>
@@ -634,43 +820,43 @@
 
         <div class="block-item">
           <div class="block-top">
-            <h3>Virtualization, Backup, Endpoints &amp; Manufacturing Systems</h3>
+            <h3>Virtualizace, zálohování, koncová zařízení a výrobní systémy</h3>
           </div>
           <ul class="code-bullets">
-            <li>Virtualization platforms: Hyper-V, VirtualBox</li>
-            <li>Backup systems Acronis and Veeam, Synology NAS, Surveillance camera systems</li>
-            <li>Administration of 120 PCs and laptops, 20 printers and plotters, 15 label printers</li>
-            <li>Labeling software administration: Codesoft, FlexLabel</li>
-            <li>Administration of 20 Wi-Fi access points in various modes: AP, Client, Bridge, Repeater</li>
-            <li>Administration of 70 VoIP phones and 120 Android mobile devices</li>
-            <li>Administration of attendance, catering, and payroll systems</li>
-            <li>Production monitoring and machine utilization tracking systems</li>
-            <li>Implementation of manufacturing robotics and industrial automation</li>
-            <li>SAP client installation and consumables ordering in SAP</li>
-            <li>Deployment and administration of automated storage/retrieval crane software integrated with SAP</li>
-            <li>Deployment of supervisory monitoring software for hardening lines and neutralization lines</li>
-            <li>Training courses in Microsoft Office 365 / Office (Word, PowerPoint, Excel, pivot tables &amp; macros), ERP, and CRM</li>
+            <li>Virtualizační prostředí: Hyper-V, VirtualBox</li>
+            <li>Zálohovací systémy Acronis a Veeam, Synology, kamerový systém Surveillance</li>
+            <li>Správa 120 počítačů a notebooků, 20 tiskáren a plotteru, 15 tiskáren etiket</li>
+            <li>Správa software pro etikety Codesoft, FlexLabel</li>
+            <li>Správa 20 Wi-Fi v různých režimech: AP, Client, Bridge, Repeater</li>
+            <li>Správa 70 telefonů VoIP, správa 120 mobilních telefonů Android</li>
+            <li>Správa docházkového a stravovacího systému, mzdového systému</li>
+            <li>Správa monitorování výroby a sledování využití strojů</li>
+            <li>Zavádění robotizace a automatizace výroby</li>
+            <li>Instalace klientů SAP, objednávání spotřebního materiálu v SAP</li>
+            <li>Zavedení a správa software na řízení regálových zakladačů, propojení do systému SAP</li>
+            <li>Zavedení dohledového software pro kalící linky, neutralizační linku</li>
+            <li>Školící kurzy Microsoft Office 365 / Office (Word, PowerPoint, Excel, kontingenční tabulky a makra), ERP, CRM</li>
           </ul>
         </div>
 
         <div class="block-item">
           <div class="block-top">
-            <h3>ISP Network Operations, Data Links, Software Development &amp; Finance</h3>
+            <h3>Provoz internetové sítě, datové spoje, vývoj SW a finance</h3>
           </div>
           <ul class="code-bullets">
-            <li>Building and managing wireless, optical, and metallic links, network bridges, and VPNs</li>
-            <li>Configuration of Mikrotik and UBNT network devices, routers, firewalls, ADSL, VDSL, Wi-Fi, TCP/IP</li>
-            <li>Administration of data networks and POS terminals, structured cabling repairs, active/passive network hardware, and operator training</li>
-            <li>Programming in C++ (parser development), Paradox (accounting software), HTML, CSS, PHP, JavaScript, SQL, MySQL (meal ordering web app)</li>
-            <li>Double-entry bookkeeping</li>
+            <li>Budování a správa bezdrátových, optických a metalických spojů, síťových mostů a VPN</li>
+            <li>Konfigurace síťových prvků Mikrotik, UBNT, routerů, firewallů, ADSL, VDSL, Wi-Fi, TCP/IP</li>
+            <li>Správa datové sítě a pokladen, opravy kabeláže a datových aktivních a pasivních prvků, vzdělávací kurzy obsluhy</li>
+            <li>Programování v C++ (vývoj parserů), Paradox (účetní software), HTML, CSS, PHP, JavaScript, SQL, MySQL (aplikace pro objednávání obědů)</li>
+            <li>Podvojné účetnictví</li>
           </ul>
         </div>
       </section>
 
-      <!-- 2. TEACHING & EDUCATION SKILLS -->
-      <section class="panel" id="education-skills">
+      <!-- 2. ZNALOSTI UPLATNĚNÉ VE ŠKOLSTVÍ -->
+      <section class="panel" id="skolstvi-znalosti">
         <div class="panel-head">
-          <div class="panel-kicker mono">// 02. TEACHING, COURSES &amp; LECTURING</div>
+          <div class="panel-kicker mono">// 02. TEACHING, COURSES & LECTURING</div>
           <h2>Skills Applied in Education &amp; Training</h2>
           <p class="panel-lead">
             Subject-matter expertise applied in teaching programming, technical subjects, office productivity tools, and digital media.
@@ -679,32 +865,32 @@
 
         <div class="grid-3">
           <div class="subcard">
-            <h3>Programming, Web &amp; Databases</h3>
+            <h3>Programování, weby a databáze</h3>
             <ul class="code-bullets">
-              <li>Scratch, Micro:bit – fundamentals of algorithms</li>
+              <li>Scratch, Micro:bit – základy algoritmů</li>
               <li>Python, C++, Visual C++</li>
               <li>HTML, CSS, JavaScript, PHP</li>
-              <li>Databases: MS Access, MySQL, SQL</li>
+              <li>Databáze MS Access, MySQL, SQL</li>
             </ul>
           </div>
 
           <div class="subcard">
-            <h3>Hardware, Graphics, Video &amp; Office</h3>
+            <h3>Hardware, grafika, video a kancelář</h3>
             <ul class="code-bullets">
-              <li>Digital electronics, robotics, Arduino</li>
-              <li>Raster and vector graphics: GIMP, Inkscape, FreeCAD</li>
-              <li>Digital photography, basics of animation, video editing</li>
-              <li>Word, Excel (all skill levels), copyright law</li>
+              <li>Číslicová technika, robotika, Arduino</li>
+              <li>Rastrová a vektorová grafika: GIMP, Inkscape, FreeCAD</li>
+              <li>Digitální fotografie, základy animace, střih videa</li>
+              <li>Word, Excel (všechny obtížnosti), autorská práva</li>
             </ul>
           </div>
 
           <div class="subcard">
-            <h3>Academic Subjects &amp; Courses</h3>
+            <h3>Odborná výuka a kurzy</h3>
             <ul class="code-bullets">
-              <li>Computer Science, Physics, Mathematics, and technical subjects</li>
-              <li>Life in the Digital Age and online safety</li>
-              <li>MS Excel and MS Windows training courses</li>
-              <li>Vocational education in informatics and computing</li>
+              <li>Informatika, fyzika, matematika a odborné technické předměty</li>
+              <li>Život v digitálním věku a bezpečnost</li>
+              <li>Kurzy MS Excel a MS Windows</li>
+              <li>Odborné vzdělání v informatice a výpočetní technice</li>
             </ul>
           </div>
         </div>
@@ -712,54 +898,54 @@
         <div class="lecture-photo-box">
           <img
             src="fotky/vyklad.jpg"
-            alt="Ing. František Návara during a lecture"
+            alt="Ing. František Návara při lektorském výkladu"
           />
           <div class="lecture-caption">
-            <div class="label mono">// lecturing &amp; instruction</div>
+            <div class="label mono">// lektorský výklad</div>
             <p>
-              Hands-on instruction in programming and data processing during classes and training sessions.
+              Praktický výklad programování a práce s daty během výuky a lektorské činnosti.
             </p>
           </div>
         </div>
       </section>
 
-      <!-- 3. CERTIFICATES & LANGUAGES -->
-      <section class="panel" id="certificates">
+      <!-- 3. CERTIFIKÁTY A JAZYKY -->
+      <section class="panel" id="certifikaty">
         <div class="panel-head">
-          <div class="panel-kicker mono">// 03. CERTIFICATES &amp; LANGUAGES</div>
+          <div class="panel-kicker mono">// 03. CERTIFICATES & LANGUAGES</div>
           <h2>Certificates, Courses &amp; Language Skills</h2>
         </div>
 
         <div class="grid-2">
           <div class="subcard">
-            <h3>Certificates &amp; Courses</h3>
+            <h3>Certifikáty a kurzy</h3>
             <ul class="code-bullets">
-              <li>ČSN EN ISO 9001:2009 – Quality Management Systems, Materials Management</li>
+              <li>ČSN EN ISO 9001:2009 – Systémy jakosti, materiálové řízení</li>
               <li>Panduit Network Cabling</li>
               <li>MS Windows Server – PVT</li>
-              <li>MS Windows Administration – Unipex</li>
-              <li>MS SQL – South Bohemian Chamber of Commerce, Globis s.r.o.</li>
-              <li>MS Windows Server – South Bohemian Chamber of Commerce, Globis s.r.o.</li>
-              <li>JavaScript – South Bohemian Chamber of Commerce, Globis s.r.o.</li>
+              <li>MS Windows správa – Unipex</li>
+              <li>MS SQL – Jihočeská hospodářská komora, Globis s.r.o.</li>
+              <li>MS Windows Server – Jihočeská hospodářská komora, Globis s.r.o.</li>
+              <li>JavaScript – Jihočeská hospodářská komora, Globis s.r.o.</li>
               <li>Microsoft Educator Academy</li>
             </ul>
           </div>
 
           <div class="subcard">
-            <h3>Language Skills &amp; Certificates</h3>
+            <h3>Jazykové znalosti a certifikáty</h3>
             <ul class="code-bullets">
-              <li>Czech (Native speaker)</li>
-              <li>English (B2 level – professional working proficiency)</li>
-              <li>Cambridge Centre – B2 level achieved</li>
-              <li>Intensive English Language Course</li>
-              <li>Cambridge ESOL International Certificate – B1</li>
+              <li>Čeština (rodilý mluvčí)</li>
+              <li>Angličtina (úroveň B2 – domluvím se v pracovním prostředí)</li>
+              <li>Cambridge Centre – dosažená úroveň B2</li>
+              <li>Intenzivní kurz anglického jazyka</li>
+              <li>Certifikát Cambridge ESOL International – B1</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <!-- 4. EMBEDDED YOUTUBE VIDEOS -->
-      <section class="panel" id="videos">
+      <!-- 4. PROSTOR PRO EMBEDDED VIDEA (YOUTUBE) -->
+      <section class="panel" id="videa">
         <div class="panel-head">
           <div class="panel-kicker mono">// 04. YOUTUBE EMBED</div>
           <h2>Videos</h2>
@@ -780,10 +966,10 @@
         </div>
       </section>
 
-      <!-- 5. CONTACT & WEBSITES -->
-      <section class="panel" id="contact-links">
+      <!-- 5. KONTAKTY A ODKAZY NA WEBY NÍŽE -->
+      <section class="panel" id="kontakt-odkazy">
         <div class="panel-head">
-          <div class="panel-kicker mono">// 05. CONTACT &amp; PROJECTS</div>
+          <div class="panel-kicker mono">// 05. CONTACT & PROJECTS</div>
           <h2>Contact Details &amp; Websites</h2>
         </div>
 
@@ -815,6 +1001,41 @@
       </section>
 
     </main>
+
+    <!-- POČASÍ A HEX SKÓRE NA KONCI STRÁNKY V ŘÁDKU -->
+    <section class="bottom-status-panel" aria-label="Weather and hexadecimal score">
+      <div class="hero-weather mono" id="hero-weather" title="České Budějovice">
+        <span class="hero-weather-icon" id="weather-icon" aria-hidden="true"></span>
+        <span class="hero-weather-data">
+          <span class="hero-weather-city">České Budějovice</span>
+          <span class="hero-weather-temp" id="weather-temp">--°C</span>
+          <span class="hero-weather-desc" id="weather-desc">Loading...</span>
+        </span>
+      </div>
+      <div class="hex-score-box mono" id="hex-score-box">
+        <span class="hex-score-title">HEX SCORE:</span>
+        <span class="hex-score-row" data-color="#58a6ff" style="color: #58a6ff;">
+          <span class="hex-score-dot" style="background: #58a6ff; color: #58a6ff;"></span>
+          <span class="hex-score-val" id="hex-score-0">0x0</span>
+        </span>
+        <span class="hex-score-row" data-color="#3fb950" style="color: #3fb950;">
+          <span class="hex-score-dot" style="background: #3fb950; color: #3fb950;"></span>
+          <span class="hex-score-val" id="hex-score-1">0x0</span>
+        </span>
+        <span class="hex-score-row" data-color="#bc8cff" style="color: #bc8cff;">
+          <span class="hex-score-dot" style="background: #bc8cff; color: #bc8cff;"></span>
+          <span class="hex-score-val" id="hex-score-2">0x0</span>
+        </span>
+        <span class="hex-score-row" data-color="#d29922" style="color: #d29922;">
+          <span class="hex-score-dot" style="background: #d29922; color: #d29922;"></span>
+          <span class="hex-score-val" id="hex-score-3">0x0</span>
+        </span>
+        <span class="hex-score-row" data-color="#ff7b72" style="color: #ff7b72;">
+          <span class="hex-score-dot" style="background: #ff7b72; color: #ff7b72;"></span>
+          <span class="hex-score-val" id="hex-score-4">0x0</span>
+        </span>
+      </div>
+    </section>
   </div>
 
   <footer class="mono">
@@ -837,6 +1058,194 @@
   </script>
   <script>
   (function () {
+    const iconEl = document.getElementById("weather-icon");
+    const tempEl = document.getElementById("weather-temp");
+    const descEl = document.getElementById("weather-desc");
+    if (!iconEl || !tempEl || !descEl) return;
+
+      const labels = {
+        clearDay: "Clear sky",
+        clearNight: "Clear night",
+        partlyDay: "Partly cloudy",
+        partlyNight: "Partly cloudy",
+        cloudy: "Overcast",
+        fog: "Foggy",
+        rain: "Rain",
+        snow: "Snow",
+        storm: "Thunderstorm"
+      };
+
+    function renderWeatherIcon(kind) {
+      const sunSvg = `
+        <svg viewBox="0 0 36 36" fill="none">
+          <defs>
+            <radialGradient id="sunGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFE066"/>
+              <stop offset="100%" stop-color="#F59F00"/>
+            </radialGradient>
+          </defs>
+          <g stroke="#FFD43B" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="3.5" x2="18" y2="7.5"/>
+            <line x1="18" y1="28.5" x2="18" y2="32.5"/>
+            <line x1="3.5" y1="18" x2="7.5" y2="18"/>
+            <line x1="28.5" y1="18" x2="32.5" y2="18"/>
+            <line x1="7.7" y1="7.7" x2="10.5" y2="10.5"/>
+            <line x1="25.5" y1="25.5" x2="28.3" y2="28.3"/>
+            <line x1="28.3" y1="7.7" x2="25.5" y2="10.5"/>
+            <line x1="10.5" y1="25.5" x2="7.7" y2="28.3"/>
+          </g>
+          <circle cx="18" cy="18" r="7.5" fill="url(#sunGrad)"/>
+        </svg>`;
+
+      const moonSvg = `
+        <svg viewBox="0 0 36 36" fill="none">
+          <defs>
+            <linearGradient id="moonGrad" x1="8" y1="6" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFF3BF"/>
+              <stop offset="100%" stop-color="#FCC419"/>
+            </linearGradient>
+          </defs>
+          <path d="M24.5 22.8A10.5 10.5 0 0 1 13.2 11.5c0-2.1.6-4.1 1.7-5.8A11 11 0 1 0 30.3 21.1c-1.7 1.1-3.7 1.7-5.8 1.7Z" fill="url(#moonGrad)"/>
+          <circle cx="27" cy="9.5" r="1.3" fill="#FFF3BF"/>
+          <circle cx="30.5" cy="14" r="0.9" fill="#FFE066"/>
+        </svg>`;
+
+      const cloudSvg = `
+        <svg viewBox="0 0 36 36" fill="none">
+          <defs>
+            <linearGradient id="cloudGrad" x1="6" y1="12" x2="30" y2="28" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F1F5F9"/>
+              <stop offset="100%" stop-color="#94A3B8"/>
+            </linearGradient>
+          </defs>
+          <path d="M10.5 27h15.5a6.5 6.5 0 0 0 .8-12.95A8.5 8.5 0 0 0 10.4 12.2 5.8 5.8 0 0 0 10.5 27Z" fill="url(#cloudGrad)"/>
+        </svg>`;
+
+      const partlyDaySvg = `
+        <svg viewBox="0 0 36 36" fill="none">
+          <defs>
+            <radialGradient id="pSun" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFE066"/>
+              <stop offset="100%" stop-color="#F59F00"/>
+            </radialGradient>
+            <linearGradient id="pCloud" x1="10" y1="15" x2="31" y2="29" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F8FAFC"/>
+              <stop offset="100%" stop-color="#94A3B8"/>
+            </linearGradient>
+          </defs>
+          <circle cx="13" cy="13" r="6" fill="url(#pSun)"/>
+          <g stroke="#FFD43B" stroke-width="1.8" stroke-linecap="round">
+            <line x1="13" y1="3" x2="13" y2="5.5"/>
+            <line x1="3" y1="13" x2="5.5" y2="13"/>
+            <line x1="5.8" y1="5.8" x2="7.6" y2="7.6"/>
+            <line x1="20.2" y1="5.8" x2="18.4" y2="7.6"/>
+          </g>
+          <path d="M12.5 28h14.2a5.8 5.8 0 0 0 .7-11.55A7.6 7.6 0 0 0 12.6 15 5.2 5.2 0 0 0 12.5 28Z" fill="url(#pCloud)"/>
+        </svg>`;
+
+      const partlyNightSvg = `
+        <svg viewBox="0 0 36 36" fill="none">
+          <path d="M16.5 14.5A6.8 6.8 0 0 1 9.3 7.3c0-1.3.4-2.5 1-3.6A7.2 7.2 0 1 0 20.1 13.5c-1.1.6-2.3 1-3.6 1Z" fill="#FFE066"/>
+          <path d="M12.5 28h14.2a5.8 5.8 0 0 0 .7-11.55A7.6 7.6 0 0 0 12.6 15 5.2 5.2 0 0 0 12.5 28Z" fill="#CBD5E1"/>
+        </svg>`;
+
+      const fogSvg = `
+        <svg viewBox="0 0 36 36" fill="none">
+          <path d="M11 19h14.5a5.5 5.5 0 0 0 .6-10.95A7.2 7.2 0 0 0 12 6.8 4.8 4.8 0 0 0 11 19Z" fill="#94A3B8" opacity="0.85"/>
+          <line x1="7" y1="23" x2="29" y2="23" stroke="#CBD5E1" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="9.5" y1="27.5" x2="26.5" y2="27.5" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`;
+
+      const rainSvg = `
+        <svg viewBox="0 0 36 36" fill="none">
+          <path d="M10.5 21h15.5a6 6 0 0 0 .7-11.95A7.8 7.8 0 0 0 11.2 7.8 5.2 5.2 0 0 0 10.5 21Z" fill="#94A3B8"/>
+          <g stroke="#58A6FF" stroke-width="2.2" stroke-linecap="round">
+            <line x1="12.5" y1="24.5" x2="10.8" y2="29.5"/>
+            <line x1="18.5" y1="24.5" x2="16.8" y2="29.5"/>
+            <line x1="24.5" y1="24.5" x2="22.8" y2="29.5"/>
+          </g>
+        </svg>`;
+
+      const snowSvg = `
+        <svg viewBox="0 0 36 36" fill="none">
+          <path d="M10.5 20.5h15.5a6 6 0 0 0 .7-11.95A7.8 7.8 0 0 0 11.2 7.3 5.2 5.2 0 0 0 10.5 20.5Z" fill="#CBD5E1"/>
+          <g fill="#E6EDF3">
+            <circle cx="12" cy="25.5" r="1.9"/>
+            <circle cx="18" cy="28" r="1.9"/>
+            <circle cx="24" cy="25.5" r="1.9"/>
+          </g>
+        </svg>`;
+
+      const stormSvg = `
+        <svg viewBox="0 0 36 36" fill="none">
+          <path d="M10.5 20h15.5a6 6 0 0 0 .7-11.95A7.8 7.8 0 0 0 11.2 6.8 5.2 5.2 0 0 0 10.5 20Z" fill="#64748B"/>
+          <polygon points="18.5,17.5 14.5,25 18,25 16.5,31.5 22.5,23.2 19,23.2" fill="#FFD43B"/>
+        </svg>`;
+
+      const map = {
+        clearDay: sunSvg,
+        clearNight: moonSvg,
+        partlyDay: partlyDaySvg,
+        partlyNight: partlyNightSvg,
+        cloudy: cloudSvg,
+        fog: fogSvg,
+        rain: rainSvg,
+        snow: snowSvg,
+        storm: stormSvg
+      };
+      iconEl.innerHTML = map[kind] || cloudSvg;
+    }
+
+    function interpretWeather(code, isDay) {
+      const day = isDay === 1;
+      if (code === 0) {
+        return { kind: day ? "clearDay" : "clearNight", text: day ? labels.clearDay : labels.clearNight };
+      }
+      if (code === 1 || code === 2) {
+        return { kind: day ? "partlyDay" : "partlyNight", text: day ? labels.partlyDay : labels.partlyNight };
+      }
+      if (code === 3) {
+        return { kind: "cloudy", text: labels.cloudy };
+      }
+      if (code === 45 || code === 48) {
+        return { kind: "fog", text: labels.fog };
+      }
+      if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) {
+        return { kind: "rain", text: labels.rain };
+      }
+      if ((code >= 71 && code <= 77) || code === 85 || code === 86) {
+        return { kind: "snow", text: labels.snow };
+      }
+      if (code >= 95) {
+        return { kind: "storm", text: labels.storm };
+      }
+      return { kind: day ? "partlyDay" : "cloudy", text: labels.cloudy };
+    }
+
+    renderWeatherIcon("partlyDay");
+
+    const url = "https://api.open-meteo.com/v1/forecast?latitude=48.9745&longitude=14.4743&current=temperature_2m,weather_code,is_day&timezone=Europe%2FPrague";
+    fetch(url)
+      .then((res) => res.ok ? res.json() : Promise.reject(new Error("HTTP " + res.status)))
+      .then((data) => {
+        const cur = data && data.current;
+        if (!cur) return;
+        const t = typeof cur.temperature_2m === "number" ? Math.round(cur.temperature_2m * 10) / 10 : null;
+        if (t !== null) {
+          tempEl.textContent = `${t}°C`;
+        }
+        const info = interpretWeather(cur.weather_code, cur.is_day);
+        renderWeatherIcon(info.kind);
+        descEl.textContent = info.text;
+      })
+      .catch(() => {
+        renderWeatherIcon("cloudy");
+        descEl.textContent = labels.cloudy;
+      });
+  })();
+  </script>
+  <script>
+  (function () {
     const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) return;
 
@@ -852,6 +1261,26 @@
       rootStyles.getPropertyValue("--c-coral").trim() || "#ff7b72"
     ];
 
+    const scores = [0, 0, 0, 0, 0];
+    const bumpTimers = [null, null, null, null, null];
+
+    function addColorScore(colorIdx) {
+      if (typeof colorIdx !== "number" || colorIdx < 0 || colorIdx >= scores.length) return;
+      scores[colorIdx] += 1;
+      const valEl = document.getElementById("hex-score-" + colorIdx);
+      if (valEl) {
+        valEl.textContent = "0x" + scores[colorIdx].toString(16).toUpperCase();
+        const rowEl = valEl.closest(".hex-score-row");
+        if (rowEl) {
+          rowEl.classList.add("is-bumped");
+          if (bumpTimers[colorIdx]) clearTimeout(bumpTimers[colorIdx]);
+          bumpTimers[colorIdx] = setTimeout(() => {
+            rowEl.classList.remove("is-bumped");
+          }, 260);
+        }
+      }
+    }
+
     const layer = document.createElement("div");
     layer.className = "hex-rain-layer mono";
     layer.setAttribute("aria-hidden", "true");
@@ -866,7 +1295,7 @@
       const vh = window.innerHeight;
       const topMin = (document.querySelector("header.topbar")?.getBoundingClientRect().bottom || 64) + 8;
       const outerMargin = 6;
-      const contentGap = -16; // closer to panels (reaches into outer padding of .wrap)
+      const contentGap = -16;
 
       const leftStart = outerMargin;
       const leftWidth = (rect.left - contentGap) - leftStart;
@@ -898,7 +1327,7 @@
       return drop.prefix + raw;
     }
 
-    function resetDrop(drop, bounds, randomInitialY) {
+    function spawnAtTop(drop, bounds, staggerIndex) {
       const availableSides = [];
       if (bounds.left) availableSides.push("left");
       if (bounds.right) availableSides.push("right");
@@ -910,13 +1339,24 @@
       }
 
       drop.active = true;
+      drop.hovered = false;
+      drop.dismissed = false;
+      drop.el.style.transition = "none";
+      drop.el.classList.remove("is-hovered", "is-dismissed");
+
       const side = availableSides[Math.floor(Math.random() * availableSides.length)];
       const zone = side === "left" ? bounds.left : bounds.right;
 
       const fontSize = Math.round((13 + Math.random() * 6) * 1.2);
       drop.el.style.fontSize = fontSize + "px";
-      drop.el.style.color = palette[Math.floor(Math.random() * palette.length)];
-      drop.el.style.opacity = (0.28 + Math.random() * 0.42).toFixed(2);
+
+      const cIdx = Math.floor(Math.random() * palette.length);
+      drop.colorIndex = cIdx;
+      drop.el.style.color = palette[cIdx];
+
+      const op = +(0.65 + Math.random() * 0.3).toFixed(2);
+      drop.baseOpacity = op;
+      drop.el.style.opacity = op.toFixed(2);
 
       const spec = randomHexValue();
       drop.val = spec.val;
@@ -940,10 +1380,10 @@
         drop.x = drop.minX + Math.random() * safeSpan;
       }
 
-      const spanHeight = Math.max(120, bounds.vh - bounds.topMin);
-      drop.y = randomInitialY
-        ? bounds.topMin + Math.random() * spanHeight
-        : bounds.topMin - 24 - Math.random() * 140;
+      const topOffset = typeof staggerIndex === "number"
+        ? staggerIndex * 28
+        : Math.random() * 140;
+      drop.y = bounds.topMin - 24 - topOffset;
 
       drop.speed = 24 + Math.random() * 58;
       drop.stepDir = Math.random() < 0.85 ? -1 : 1;
@@ -951,6 +1391,10 @@
       drop.tickAccum = Math.random() * drop.tickInterval;
 
       drop.el.style.transform = `translate3d(${drop.x.toFixed(1)}px, ${drop.y.toFixed(1)}px, 0)`;
+
+      requestAnimationFrame(() => {
+        drop.el.style.transition = "";
+      });
     }
 
     const initialBounds = getSideBounds();
@@ -958,8 +1402,37 @@
       const el = document.createElement("span");
       el.className = "hex-drop";
       layer.appendChild(el);
-      const drop = { el, active: true };
-      resetDrop(drop, initialBounds, true);
+      const drop = {
+        el,
+        active: true,
+        hovered: false,
+        dismissed: false,
+        baseOpacity: 0.45,
+        colorIndex: 0
+      };
+
+      el.addEventListener("pointerenter", () => {
+        if (drop.dismissed) return;
+        drop.hovered = true;
+        el.classList.add("is-hovered");
+      });
+
+      el.addEventListener("pointerleave", () => {
+        drop.hovered = false;
+        el.classList.remove("is-hovered");
+      });
+
+      el.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        if (drop.dismissed) return;
+        drop.dismissed = true;
+        drop.hovered = false;
+        el.classList.remove("is-hovered");
+        el.classList.add("is-dismissed");
+        addColorScore(drop.colorIndex);
+      });
+
+      spawnAtTop(drop, initialBounds, i);
       drops.push(drop);
     }
 
@@ -976,31 +1449,34 @@
           continue;
         }
         if (!d.active) {
-          resetDrop(d, bounds, true);
+          spawnAtTop(d, bounds, i);
         }
 
-        d.y += d.speed * dt;
-        d.driftPhase += dt * 1.6;
+        // Po kliknutí (d.dismissed) prvek stále plynule klesá dolů, dokud nezmizí mimo obrazovku
+        const speedFactor = d.hovered ? 0.35 : 1;
+        d.y += d.speed * speedFactor * dt;
+        d.driftPhase += dt * (d.hovered ? 0.6 : 1.6);
         const rawX = d.x + Math.sin(d.driftPhase) * d.driftAmp;
         const clampedX = Math.max(d.minX, Math.min(d.maxX, rawX));
 
-        d.tickAccum += dt;
+        d.tickAccum += dt * (d.hovered ? 1.8 : 1);
         if (d.tickAccum >= d.tickInterval) {
           d.tickAccum %= d.tickInterval;
           const delta = Math.random() < 0.75 ? 1 : (1 + Math.floor(Math.random() * 3));
-          d.val += d.stepDir * delta;
-          if (d.val < d.minVal) {
-            d.val = d.maxVal;
-          } else if (d.val > d.maxVal) {
-            d.val = d.minVal;
+          const nextVal = d.val + d.stepDir * delta;
+          if (nextVal < d.minVal || nextVal > d.maxVal) {
+            d.stepDir *= -1;
+          } else {
+            d.val = nextVal;
           }
           d.el.textContent = formatHex(d);
         }
 
         if (d.y > bounds.vh + 24) {
-          resetDrop(d, bounds, false);
+          spawnAtTop(d, bounds);
         } else {
-          d.el.style.transform = `translate3d(${clampedX.toFixed(1)}px, ${d.y.toFixed(1)}px, 0)`;
+          const scale = d.hovered ? " scale(1.06)" : "";
+          d.el.style.transform = `translate3d(${clampedX.toFixed(1)}px, ${d.y.toFixed(1)}px, 0)${scale}`;
         }
       }
 
@@ -1010,7 +1486,7 @@
     window.addEventListener("resize", () => {
       const b = getSideBounds();
       for (let i = 0; i < drops.length; i++) {
-        resetDrop(drops[i], b, true);
+        spawnAtTop(drops[i], b, i);
       }
     });
 
