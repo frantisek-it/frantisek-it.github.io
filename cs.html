@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ing. František Návara | Specialista na kybernetickou bezpečnost, počítačové sítě a lektor</title>
+  <link rel="alternate" hreflang="cs" href="cs.html" />
+  <link rel="alternate" hreflang="en" href="index.html" />
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const forcedLang = params.get("lang");
+      if (forcedLang === "cs") {
+        localStorage.setItem("site_lang", "cs");
+        return;
+      }
+      if (forcedLang === "en") {
+        localStorage.setItem("site_lang", "en");
+        window.location.replace("index.html?lang=en");
+        return;
+      }
+      const saved = localStorage.getItem("site_lang");
+      if (saved === "cs") return;
+      if (saved === "en") {
+        window.location.replace("index.html");
+        return;
+      }
+      const browserLang = (navigator.language || (navigator.languages && navigator.languages[0]) || "").toLowerCase();
+      if (browserLang && !browserLang.startsWith("cs") && !browserLang.startsWith("sk")) {
+        window.location.replace("index.html");
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      --black: #050608;
+      --surface: #0c0f15;
+      --surface-2: #121721;
+      --line: #1e2636;
+      --line-hi: #2d3a52;
+      --text: #e6edf3;
+      --muted: #9aa4b0;
+
+      /* Programátorské akcenty (syntax highlighting) */
+      --c-cyan: #58a6ff;
+      --c-green: #3fb950;
+      --c-purple: #bc8cff;
+      --c-amber: #d29922;
+      --c-coral: #ff7b72;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 18px;
+      background-color: var(--black);
+      background-image:
+        radial-gradient(ellipse 70% 45% at 10% 0%, rgba(88, 166, 255, 0.08), transparent),
+        radial-gradient(ellipse 60% 40% at 90% 10%, rgba(188, 140, 255, 0.07), transparent);
+      color: var(--text);
+      line-height: 1.68;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    /* Postranní padající hexadecimální čísla ve volném prostoru */
+    .hex-rain-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .hex-drop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      user-select: none;
+      pointer-events: none;
+      white-space: nowrap;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-shadow: 0 0 10px rgba(88, 166, 255, 0.14);
+      will-change: transform, opacity;
+    }
+
+    /* Horní navigační lišta */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(5, 6, 8, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.95rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.125rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .brand .prompt {
+      color: var(--c-green);
+    }
+
+    .brand .ext {
+      color: var(--c-cyan);
+    }
+
+    nav.nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.1rem;
+    }
+
+    nav.nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 0.25rem 0.4rem;
+      border-radius: 6px;
+      transition: color 0.18s, background 0.18s;
+    }
+
+    nav.nav a:hover {
+      color: var(--c-cyan);
+      background: rgba(88, 166, 255, 0.08);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-left: 0.35rem;
+      padding-left: 0.75rem;
+      border-left: 1px solid var(--line);
+    }
+
+    .lang-switch a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .lang-switch a.active {
+      color: var(--text);
+      background: var(--surface-2);
+      border-color: var(--line-hi);
+    }
+
+    .lang-switch a:hover {
+      color: var(--c-cyan);
+      border-color: var(--c-cyan);
+    }
+
+    .flag-icon {
+      width: 20px;
+      height: 14px;
+      border-radius: 2px;
+      display: inline-block;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.15);
+    }
+
+    /* Hlavní kontejner */
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2.25rem 1.75rem 3.75rem;
+      display: grid;
+      gap: 2.15rem;
+    }
+
+    /* Hlavní záhlaví nahoře */
+    section.hero-banner {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.9rem 2.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.25rem;
+    }
+
+    .hero-left {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-name {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--c-cyan);
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-title {
+      font-size: 1.725rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-about {
+      font-size: 1.0625rem;
+      color: var(--muted);
+    }
+
+    .hero-about-list {
+      list-style: none;
+      display: grid;
+      font-weight: 700;
+    }
+
+    .hero-photo {
+      flex: 0 0 auto;
+      width: 150px;
+      aspect-ratio: 4 / 4.3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--black);
+      border: 1px solid var(--line-hi);
+      margin-left: auto;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Sekce obsahu */
+    main.content {
+      display: grid;
+      gap: 2.15rem;
+    }
+
+    section.panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 2rem 2.25rem;
+    }
+
+    .panel-head {
+      margin-bottom: 1.45rem;
+    }
+
+    .panel-kicker {
+      font-size: 0.925rem;
+      color: var(--c-amber);
+      margin-bottom: 0.35rem;
+    }
+
+    section.panel h2 {
+      font-size: 1.625rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .panel-lead {
+      color: var(--muted);
+      font-size: 1.0625rem;
+      margin-top: 0.4rem;
+    }
+
+    .block-item {
+      padding: 1.35rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .block-item:first-of-type {
+      padding-top: 0.25rem;
+      border-top: none;
+    }
+
+    .block-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .block-top h3 {
+      font-size: 1.25rem;
+      color: var(--c-purple);
+    }
+
+    ul.code-bullets {
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    ul.code-bullets li {
+      position: relative;
+      padding-left: 1.3rem;
+    }
+
+    ul.code-bullets li::before {
+      content: "›";
+      position: absolute;
+      left: 0;
+      color: var(--c-cyan);
+      font-weight: 700;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .pill {
+      font-size: 0.925rem;
+      font-weight: 600;
+      padding: 0.28rem 0.7rem;
+      border-radius: 6px;
+      background: rgba(63, 185, 80, 0.12);
+      border: 1px solid rgba(63, 185, 80, 0.42);
+      color: var(--c-green);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .subcard {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.35rem;
+    }
+
+    .subcard h3 {
+      font-size: 1.15rem;
+      color: var(--c-purple);
+      margin-bottom: 0.7rem;
+    }
+
+    .lecture-photo-box {
+      margin-top: 1.35rem;
+      background: var(--surface-2);
+      border: 1px solid var(--line-hi);
+      border-radius: 12px;
+      padding: 1.1rem;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .lecture-photo-box img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      border: 1px solid var(--line);
+    }
+
+    .lecture-caption .label {
+      font-size: 0.925rem;
+      color: var(--c-amber);
+      margin-bottom: 0.3rem;
+    }
+
+    .lecture-caption p {
+      font-size: 1.025rem;
+      color: var(--muted);
+    }
+
+    /* YouTube sloty */
+    .yt-card {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .yt-box {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: var(--black);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .yt-box iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .yt-info {
+      padding: 1rem 1.15rem;
+    }
+
+    .yt-info h4 {
+      font-size: 1.1rem;
+      color: var(--c-purple);
+      margin-bottom: 0.25rem;
+    }
+
+    .yt-info p {
+      font-size: 0.96rem;
+      color: var(--muted);
+    }
+
+    /* Spodní sekce kontaktů a odkazů na weby */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    .meta-list {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+      font-size: 1.05rem;
+    }
+
+    .meta-list li {
+      color: var(--muted);
+    }
+
+    .meta-list a {
+      color: var(--c-cyan);
+      text-decoration: none;
+    }
+
+    .meta-list a:hover {
+      text-decoration: underline;
+    }
+
+    .link-stack {
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .ext-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 1.05rem;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--c-cyan);
+      text-decoration: none;
+      font-size: 1.025rem;
+      font-weight: 600;
+      transition: border-color 0.18s, transform 0.18s;
+    }
+
+    .ext-link:hover {
+      border-color: var(--c-cyan);
+      transform: translateX(3px);
+    }
+
+    .ext-link span.arr {
+      color: var(--c-amber);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1.5rem 2.5rem;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    @media (max-width: 780px) {
+      section.hero-banner {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        padding: 1.4rem;
+      }
+      .hero-photo {
+        margin-left: 0;
+        width: 128px;
+      }
+      .hero-title {
+        font-size: 1.45rem;
+      }
+      .lecture-photo-box {
+        grid-template-columns: 1fr;
+      }
+      .lang-switch {
+        margin-left: 0;
+        padding-left: 0;
+        border-left: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand mono" href="#top">
+        <span class="prompt">~/</span>navara<span class="ext">.dev</span>
+      </a>
+      <nav class="nav">
+        <a href="#firemni-znalosti">Znalosti z firemního prostředí</a>
+        <a href="#skolstvi-znalosti">Znalosti uplatněné ve školství</a>
+        <a href="#certifikaty">Certifikáty</a>
+        <a href="#videa">YouTube videa</a>
+        <a href="#kontakt-odkazy">Kontakty a weby</a>
+        <div class="lang-switch mono" aria-label="Výběr jazyka">
+          <a href="cs.html?lang=cs" class="active" title="Čeština">
+            <svg class="flag-icon" viewBox="0 0 30 20" aria-hidden="true">
+              <rect width="30" height="10" fill="#ffffff"/>
+              <rect y="10" width="30" height="10" fill="#d7141a"/>
+              <polygon points="0,0 15,10 0,20" fill="#11457e"/>
+            </svg>
+            <span>CZ</span>
+          </a>
+          <a href="index.html?lang=en" title="English">
+            <svg class="flag-icon" viewBox="0 0 60 30" aria-hidden="true">
+              <rect width="60" height="30" fill="#012169"/>
+              <path d="M0,0 L60,30 M60,0 L0,30" stroke="#ffffff" stroke-width="6"/>
+              <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3"/>
+              <path d="M30,0 v30 M0,15 h60" stroke="#ffffff" stroke-width="10"/>
+              <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
+            </svg>
+            <span>EN</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap" id="top">
+
+    <!-- HLAVIČKA NAHOŘE -->
+    <section class="hero-banner">
+      <div class="hero-photo">
+        <img
+          src="fotky/profil.jpg"
+          alt="Ing. František Návara – profilová fotografie"
+        />
+      </div>
+      <div class="hero-left">
+        <div class="hero-name">Ing. František Návara</div>
+        <h1 class="hero-title">Specialista na kybernetickou bezpečnost, počítačové sítě a lektor</h1>
+        <div class="hero-about">
+          <ul class="hero-about-list">
+            <li>Západočeská univerzita v Plzni – Fakulta aplikovaných věd (IVT)</li>
+            <li>Doplňující pedagogické studium dle § 22 zákona č. 563/2004 Sb.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- HLAVNÍ OBSAH -->
+    <main class="content">
+
+      <!-- 1. ZNALOSTI Z FIREMNÍHO PROSTŘEDÍ -->
+      <section class="panel" id="firemni-znalosti">
+        <div class="panel-head">
+          <div class="panel-kicker mono">// 01. FIREMNÍ INFRASTRUKTURA, SÍTĚ, AUTOMATIZACE A VÝVOJ</div>
+          <h2>Znalosti z firemního prostředí</h2>
+          <p class="panel-lead">
+            Odborné znalosti a praktické dovednosti ze správy podnikových sítí a serverů, průmyslové automatizace, provozu konektivity a vývoje softwaru.
+          </p>
+        </div>
+
+        <div class="block-item">
+          <div class="block-top">
+            <h3>Správa serverů, Active Directory, sítí a bezpečnosti</h3>
+          </div>
+          <ul class="code-bullets">
+            <li>Správa serverů Microsoft Windows Server, SQL, MySQL a Exchange</li>
+            <li>Správa Active Directory – správa uživatelů, počítačů, nastavování oprávnění</li>
+            <li>Správa a konfigurace routerů Mikrotik, Cisco</li>
+            <li>Správa a konfigurace firewallu, šifrované kanály IPSec mezi pobočkami</li>
+            <li>Správa antivirového software ESET, RA konzole, Avast</li>
+            <li>Znalost TCP/IP konfigurace, DHCP, DNS, VLAN</li>
+            <li>VPN, OpenVPN vzdálené šifrované připojení</li>
+            <li>Školení bezpečného chování na internetu a ve firemním prostředí (SoSafe)</li>
+          </ul>
+          <div class="pill-row mono">
+            <span class="pill">Windows Server</span>
+            <span class="pill">Active Directory</span>
+            <span class="pill">Mikrotik &amp; Cisco</span>
+            <span class="pill">IPSec / OpenVPN</span>
+            <span class="pill">ESET / SoSafe</span>
+          </div>
+        </div>
+
+        <div class="block-item">
+          <div class="block-top">
+            <h3>Virtualizace, zálohování, koncová zařízení a výrobní systémy</h3>
+          </div>
+          <ul class="code-bullets">
+            <li>Virtualizační prostředí: Hyper-V, VirtualBox</li>
+            <li>Zálohovací systémy Acronis a Veeam, Synology, kamerový systém Surveillance</li>
+            <li>Správa 120 počítačů a notebooků, 20 tiskáren a plotteru, 15 tiskáren etiket</li>
+            <li>Správa software pro etikety Codesoft, FlexLabel</li>
+            <li>Správa 20 Wi-Fi v různých režimech: AP, Client, Bridge, Repeater</li>
+            <li>Správa 70 telefonů VoIP, správa 120 mobilních telefonů Android</li>
+            <li>Správa docházkového a stravovacího systému, mzdového systému</li>
+            <li>Správa monitorování výroby a sledování využití strojů</li>
+            <li>Zavádění robotizace a automatizace výroby</li>
+            <li>Instalace klientů SAP, objednávání spotřebního materiálu v SAP</li>
+            <li>Zavedení a správa software na řízení regálových zakladačů, propojení do systému SAP</li>
+            <li>Zavedení dohledového software pro kalící linky, neutralizační linku</li>
+            <li>Školící kurzy Microsoft Office 365 / Office (Word, PowerPoint, Excel, kontingenční tabulky a makra), ERP, CRM</li>
+          </ul>
+        </div>
+
+        <div class="block-item">
+          <div class="block-top">
+            <h3>Provoz internetové sítě, datové spoje, vývoj SW a finance</h3>
+          </div>
+          <ul class="code-bullets">
+            <li>Budování a správa bezdrátových, optických a metalických spojů, síťových mostů a VPN</li>
+            <li>Konfigurace síťových prvků Mikrotik, UBNT, routerů, firewallů, ADSL, VDSL, Wi-Fi, TCP/IP</li>
+            <li>Správa datové sítě a pokladen, opravy kabeláže a datových aktivních a pasivních prvků, vzdělávací kurzy obsluhy</li>
+            <li>Programování v C++ (vývoj parserů), Paradox (účetní software), HTML, CSS, PHP, JavaScript, SQL, MySQL (aplikace pro objednávání obědů)</li>
+            <li>Podvojné účetnictví</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 2. ZNALOSTI UPLATNĚNÉ VE ŠKOLSTVÍ -->
+      <section class="panel" id="skolstvi-znalosti">
+        <div class="panel-head">
+          <div class="panel-kicker mono">// 02. VÝUKA, KURZY A LEKTORSTVÍ</div>
+          <h2>Znalosti uplatněné ve školství</h2>
+          <p class="panel-lead">
+            Odborné znalosti využívané při výuce programování, technických témat, kancelářských nástrojů a digitálních médií.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="subcard">
+            <h3>Programování, weby a databáze</h3>
+            <ul class="code-bullets">
+              <li>Scratch, Micro:bit – základy algoritmů</li>
+              <li>Python, C++, Visual C++</li>
+              <li>HTML, CSS, JavaScript, PHP</li>
+              <li>Databáze MS Access, MySQL, SQL</li>
+            </ul>
+          </div>
+
+          <div class="subcard">
+            <h3>Hardware, grafika, video a kancelář</h3>
+            <ul class="code-bullets">
+              <li>Číslicová technika, robotika, Arduino</li>
+              <li>Rastrová a vektorová grafika: GIMP, Inkscape, FreeCAD</li>
+              <li>Digitální fotografie, základy animace, střih videa</li>
+              <li>Word, Excel (všechny obtížnosti), autorská práva</li>
+            </ul>
+          </div>
+
+          <div class="subcard">
+            <h3>Odborná výuka a kurzy</h3>
+            <ul class="code-bullets">
+              <li>Informatika, fyzika, matematika a odborné technické předměty</li>
+              <li>Život v digitálním věku a bezpečnost</li>
+              <li>Kurzy MS Excel a MS Windows</li>
+              <li>Odborné vzdělání v informatice a výpočetní technice</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lecture-photo-box">
+          <img
+            src="fotky/vyklad.jpg"
+            alt="Ing. František Návara při lektorském výkladu"
+          />
+          <div class="lecture-caption">
+            <div class="label mono">// lektorský výklad</div>
+            <p>
+              Praktický výklad programování a práce s daty během výuky a lektorské činnosti.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. CERTIFIKÁTY A JAZYKY -->
+      <section class="panel" id="certifikaty">
+        <div class="panel-head">
+          <div class="panel-kicker mono">// 03. CERTIFIKÁTY A JAZYKY</div>
+          <h2>Certifikáty, kurzy a jazykové znalosti</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="subcard">
+            <h3>Certifikáty a kurzy</h3>
+            <ul class="code-bullets">
+              <li>ČSN EN ISO 9001:2009 – Systémy jakosti, materiálové řízení</li>
+              <li>Panduit Network Cabling</li>
+              <li>MS Windows Server – PVT</li>
+              <li>MS Windows správa – Unipex</li>
+              <li>MS SQL – Jihočeská hospodářská komora, Globis s.r.o.</li>
+              <li>MS Windows Server – Jihočeská hospodářská komora, Globis s.r.o.</li>
+              <li>JavaScript – Jihočeská hospodářská komora, Globis s.r.o.</li>
+              <li>Microsoft Educator Academy</li>
+            </ul>
+          </div>
+
+          <div class="subcard">
+            <h3>Jazykové znalosti a certifikáty</h3>
+            <ul class="code-bullets">
+              <li>Čeština (rodilý mluvčí)</li>
+              <li>Angličtina (úroveň B2 – domluvím se v pracovním prostředí)</li>
+              <li>Cambridge Centre – dosažená úroveň B2</li>
+              <li>Intenzivní kurz anglického jazyka</li>
+              <li>Certifikát Cambridge ESOL International – B1</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PROSTOR PRO EMBEDDED VIDEA (YOUTUBE) -->
+      <section class="panel" id="videa">
+        <div class="panel-head">
+          <div class="panel-kicker mono">// 04. YOUTUBE EMBED</div>
+          <h2>Videa</h2>
+        </div>
+
+        <div class="grid-3">
+
+          <div class="yt-card">
+            <div class="yt-box">
+              <iframe width="560" height="315" src="https://www.youtube.com/embed/WTClwN5G6II?si=f79pNgyLfYOeZUta" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="yt-info">
+              <h4>Stavění roborů s dětmi</h4>
+              <p>U nás doma</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 5. KONTAKTY A ODKAZY NA WEBY NÍŽE -->
+      <section class="panel" id="kontakt-odkazy">
+        <div class="panel-head">
+          <div class="panel-kicker mono">// 05. KONTAKT A PROJEKTY</div>
+          <h2>Kontakty a odkazy na weby</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="subcard">
+            <h3>Kontaktní údaje</h3>
+            <ul class="meta-list">
+              <li>📍 České Budějovice / Šindlovy Dvory</li>
+              <li>📞 <a href="tel:+420737215927">+420 737 215 927</a></li>
+              <li>✉️ <span id="email-slot"></span></li>
+              <li>🚗 Řidičský průkaz: sk. B</li>
+            </ul>
+          </div>
+
+          <div class="subcard">
+            <h3>Odkazy na weby</h3>
+            <div class="link-stack mono">
+              <a class="ext-link" href="https://bazartip.cz" target="_blank" rel="noopener">
+                <span>bazartip.cz</span>
+                <span class="arr">-&gt;</span>
+              </a>
+              <a class="ext-link" href="https://reality.bazartip.cz" target="_blank" rel="noopener">
+                <span>reality.bazartip.cz</span>
+                <span class="arr">-&gt;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="mono">
+    Ing. František Návara · Specialista na kybernetickou bezpečnost, počítačové sítě a lektor
+  </footer>
+
+  <script>
+  (function () {
+    const user = "frantisek.navara";
+    const domain = "volny.cz";
+    const addr = `${user}@${domain}`;
+    const slot = document.getElementById("email-slot");
+    if (slot) {
+      const a = document.createElement("a");
+      a.href = `mailto:${addr}`;
+      a.textContent = addr;
+      slot.replaceWith(a);
+    }
+  })();
+  </script>
+  <script>
+  (function () {
+    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    const wrapEl = document.querySelector(".wrap");
+    if (!wrapEl) return;
+
+    const rootStyles = getComputedStyle(document.documentElement);
+    const palette = [
+      rootStyles.getPropertyValue("--c-cyan").trim() || "#58a6ff",
+      rootStyles.getPropertyValue("--c-green").trim() || "#3fb950",
+      rootStyles.getPropertyValue("--c-purple").trim() || "#bc8cff",
+      rootStyles.getPropertyValue("--c-amber").trim() || "#d29922",
+      rootStyles.getPropertyValue("--c-coral").trim() || "#ff7b72"
+    ];
+
+    const layer = document.createElement("div");
+    layer.className = "hex-rain-layer mono";
+    layer.setAttribute("aria-hidden", "true");
+    document.body.prepend(layer);
+
+    const drops = [];
+    const count = 26;
+
+function getSideBounds() {
+      const rect = wrapEl.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const topMin = (document.querySelector("header.topbar")?.getBoundingClientRect().bottom || 64) + 8;
+      const outerMargin = 6;
+      const contentGap = -16; // zasáhne do vnějšího paddingu .wrap, takže doletí až těsně k rámečkům karet
+
+      const leftStart = outerMargin;
+      const leftWidth = (rect.left - contentGap) - leftStart;
+
+      const rightStart = rect.right + contentGap;
+      const rightWidth = (vw - outerMargin) - rightStart;
+
+      return {
+        vh,
+        topMin,
+        left: leftWidth >= 28 ? { start: leftStart, width: leftWidth } : null,
+        right: rightWidth >= 28 ? { start: rightStart, width: rightWidth } : null
+      };
+    }
+
+    function randomHexValue() {
+      const digits = Math.random() < 0.55 ? 4 : (Math.random() < 0.75 ? 3 : 2);
+      const maxVal = Math.pow(16, digits);
+      const minVal = Math.pow(16, digits - 1);
+      return {
+        val: Math.floor(minVal + Math.random() * (maxVal - minVal)),
+        digits,
+        prefix: Math.random() < 0.7 ? "0x" : "#"
+      };
+    }
+
+    function formatHex(drop) {
+      const raw = drop.val.toString(16).toUpperCase().padStart(drop.digits, "0");
+      return drop.prefix + raw;
+    }
+
+    function resetDrop(drop, bounds, randomInitialY) {
+      const availableSides = [];
+      if (bounds.left) availableSides.push("left");
+      if (bounds.right) availableSides.push("right");
+
+      if (availableSides.length === 0) {
+        drop.active = false;
+        drop.el.style.opacity = "0";
+        return;
+      }
+
+      drop.active = true;
+      const side = availableSides[Math.floor(Math.random() * availableSides.length)];
+      const zone = side === "left" ? bounds.left : bounds.right;
+
+const fontSize = Math.round((13 + Math.random() * 6) * 1.2);
+      drop.el.style.fontSize = fontSize + "px";
+      drop.el.style.color = palette[Math.floor(Math.random() * palette.length)];
+      drop.el.style.opacity = (0.28 + Math.random() * 0.42).toFixed(2);
+
+      const spec = randomHexValue();
+      drop.val = spec.val;
+      drop.digits = spec.digits;
+      drop.prefix = spec.prefix;
+      drop.minVal = Math.pow(16, spec.digits - 1);
+      drop.maxVal = Math.pow(16, spec.digits) - 1;
+      drop.el.textContent = formatHex(drop);
+
+      const estTextWidth = fontSize * (drop.digits + drop.prefix.length) * 0.62;
+      const usableWidth = Math.max(12, zone.width - estTextWidth);
+      drop.x = zone.start + Math.random() * usableWidth;
+
+      const spanHeight = Math.max(120, bounds.vh - bounds.topMin);
+      drop.y = randomInitialY
+        ? bounds.topMin + Math.random() * spanHeight
+        : bounds.topMin - 24 - Math.random() * 140;
+
+      drop.speed = 24 + Math.random() * 58;
+      drop.stepDir = Math.random() < 0.85 ? -1 : 1;
+      drop.tickInterval = 0.14 + Math.random() * 0.36;
+      drop.tickAccum = Math.random() * drop.tickInterval;
+      drop.driftPhase = Math.random() * Math.PI * 2;
+      drop.driftAmp = 1 + Math.random() * 3.5;
+
+      drop.el.style.transform = `translate3d(${drop.x.toFixed(1)}px, ${drop.y.toFixed(1)}px, 0)`;
+    }
+
+    const initialBounds = getSideBounds();
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement("span");
+      el.className = "hex-drop";
+      layer.appendChild(el);
+      const drop = { el, active: true };
+      resetDrop(drop, initialBounds, true);
+      drops.push(drop);
+    }
+
+    let lastTime = performance.now();
+    function frame(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      const bounds = getSideBounds();
+      for (let i = 0; i < drops.length; i++) {
+        const d = drops[i];
+        if (!bounds.left && !bounds.right) {
+          d.el.style.opacity = "0";
+          continue;
+        }
+        if (!d.active) {
+          resetDrop(d, bounds, true);
+        }
+
+        d.y += d.speed * dt;
+        d.driftPhase += dt * 1.6;
+        const swayX = Math.sin(d.driftPhase) * d.driftAmp;
+
+        d.tickAccum += dt;
+        if (d.tickAccum >= d.tickInterval) {
+          d.tickAccum %= d.tickInterval;
+          const delta = Math.random() < 0.75 ? 1 : (1 + Math.floor(Math.random() * 3));
+          d.val += d.stepDir * delta;
+          if (d.val < d.minVal) {
+            d.val = d.maxVal;
+          } else if (d.val > d.maxVal) {
+            d.val = d.minVal;
+          }
+          d.el.textContent = formatHex(d);
+        }
+
+        if (d.y > bounds.vh + 24) {
+          resetDrop(d, bounds, false);
+        } else {
+          d.el.style.transform = `translate3d(${(d.x + swayX).toFixed(1)}px, ${d.y.toFixed(1)}px, 0)`;
+        }
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    window.addEventListener("resize", () => {
+      const b = getSideBounds();
+      for (let i = 0; i < drops.length; i++) {
+        resetDrop(drops[i], b, true);
+      }
+    });
+
+    requestAnimationFrame(frame);
+  })();
+  </script>
+</body>
+</html>
