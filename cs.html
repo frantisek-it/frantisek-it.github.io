@@ -37,7 +37,7 @@
       --radius: 14px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -62,41 +62,14 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
 
-    /* Postranní padající hexadecimální čísla ve volném prostoru */
-    .hex-rain-layer {
+    #cubeCanvas {
       position: fixed;
       inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      z-index: 10;
       pointer-events: none;
-      z-index: 5;
-      overflow: hidden;
-    }
-
-    .hex-drop {
-      position: fixed;
-      top: 0;
-      left: 0;
-      user-select: none;
-      pointer-events: auto;
-      cursor: pointer;
-      white-space: nowrap;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-shadow: 0 0 10px rgba(88, 166, 255, 0.22);
-      transition: filter 0.85s ease, opacity 0.55s ease, transform 0.18s ease;
-      will-change: transform, opacity, filter;
-    }
-
-    .hex-drop.is-hovered {
-      opacity: 1 !important;
-      filter: brightness(1.45) drop-shadow(0 0 8px currentColor);
-      transition: filter 1.15s ease-in-out, opacity 0.85s ease-in-out, transform 0.25s ease-out;
-      z-index: 6;
-    }
-
-    .hex-drop.is-dismissed {
-      opacity: 0 !important;
-      pointer-events: none;
-      transition: opacity 1.15s ease-out, filter 1.15s ease-out;
     }
 
     /* Horní navigační lišta */
@@ -199,7 +172,7 @@
       border-radius: 2px;
       display: inline-block;
       flex-shrink: 0;
-      box-shadow: 0 0 0 1px rgba(255,255,255,0.15);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15);
     }
 
     /* Hlavní kontejner */
@@ -208,10 +181,10 @@
       margin: 0 auto;
       padding: 2.25rem 1.75rem 3.75rem;
       display: grid;
-      gap: 2.15rem;
+      gap: 2.0rem;
     }
 
-    /* Hlavní záhlaví nahoře: dokud nezmizí první číslo, hero-banner je přes celou šířku */
+    /* Horní hlavička */
     .hero-split {
       display: flex;
       align-items: stretch;
@@ -251,7 +224,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
+      gap: 0.45rem;
       opacity: 0;
       pointer-events: none;
       transition:
@@ -295,7 +268,7 @@
     }
 
     .hero-about {
-      font-size: 1.0625rem;
+      font-size: 1.1rem;
       color: var(--muted);
     }
 
@@ -323,7 +296,7 @@
       display: block;
     }
 
-    /* Počasí v pravém panelu nahoře */
+    /* Widget počasí */
     .hero-weather {
       width: 100%;
       display: flex;
@@ -383,31 +356,11 @@
       margin-top: 0.1rem;
     }
 
-    /* Hexadecimální skóre zvlášť pro každou barvu */
     .hex-score-box {
       width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 0.08rem;
-      padding: 0.2rem 0.2rem;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      transition: box-shadow 0.6s ease, border-color 0.6s ease;
-    }
-
-    aside.hero-side-panel.is-unlocked .hex-score-box {
-      border-color: rgba(188, 140, 255, 0.35);
-      box-shadow: 0 0 12px rgba(188, 140, 255, 0.14);
-    }
-
-    .hex-score-title {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      text-align: center;
-      margin-bottom: 0rem;
+      display: grid;
+      gap: 0.25rem;
+      font-size: 0.78rem;
     }
 
     .hex-score-row {
@@ -415,36 +368,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.35rem;
-      font-size: 1.05rem;
-      line-height: 1.1;
-      font-weight: 700;
-      padding: 0.04rem 0.25rem;
+      padding: 0.15rem 0.35rem;
       border-radius: 5px;
-      transition: transform 0.18s ease, background 0.18s ease, text-shadow 0.5s ease;
-    }
-
-    aside.hero-side-panel.is-unlocked .hex-score-row {
-      text-shadow: 0 0 8px currentColor;
-    }
-
-    .hex-score-row.is-bumped {
-      transform: scale(1.1);
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--surface-2);
     }
 
     .hex-score-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       flex-shrink: 0;
-      box-shadow: 0 0 6px currentColor;
     }
 
-    .hex-score-val {
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Jemné zvětšení všech hesel, nadpisů a vět při přejetí myší (hover) */
+    /* Jemné zvětšení při najetí */
     .hero-name,
     .hero-title,
     .hero-about-list li,
@@ -529,7 +465,7 @@
 
     .panel-lead {
       color: var(--muted);
-      font-size: 1.15rem;
+      font-size: 1.12em;
       margin-top: 0.4rem;
     }
 
@@ -582,7 +518,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin-top: 1rem;
+      margin-top: 1.1rem;
     }
 
     .pill {
@@ -651,7 +587,7 @@
       color: var(--muted);
     }
 
-    /* YouTube sloty */
+    /* YouTube karty */
     .yt-card {
       background: var(--surface-2);
       border: 1px solid var(--line);
@@ -676,11 +612,11 @@
     }
 
     .yt-info {
-      padding: 1rem 1.15rem;
+      padding: 1.0rem 1.15rem;
     }
 
     .yt-info h4 {
-      font-size: 1.1rem;
+      font-size: 1.2rem;
       color: var(--c-purple);
       margin-bottom: 0.25rem;
     }
@@ -690,7 +626,7 @@
       color: var(--muted);
     }
 
-    /* Spodní sekce kontaktů a odkazů na weby */
+    /* Kontakt a weby */
     .contact-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -782,17 +718,6 @@
       .hero-weather-data {
         align-items: flex-start;
       }
-      .hex-score-box {
-        width: auto;
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.35rem 0.7rem;
-        padding: 0.45rem 0.7rem;
-      }
-      .hex-score-title {
-        margin-bottom: 0;
-      }
     }
 
     @media (max-width: 780px) {
@@ -821,17 +746,19 @@
 </head>
 <body>
 
+  <canvas id="cubeCanvas" aria-hidden="true"></canvas>
+
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand mono" href="#top">
         <span class="prompt">~/</span>navara<span class="ext">.dev</span>
       </a>
       <nav class="nav">
-        <a href="#firemni-znalosti">Znalosti z firemního prostředí</a>
-        <a href="#skolstvi-znalosti">Znalosti uplatněné ve školství</a>
+        <a href="#firemni-znalosti">Firemní IT a infrastruktura</a>
+        <a href="#skolstvi-znalosti">Výuka a školení</a>
         <a href="#certifikaty">Certifikáty</a>
-        <a href="#videa">Videa</a>
-        <a href="#kontakt-odkazy">Kontakty a weby</a>
+        <a href="#videa">YouTube videa</a>
+        <a href="#kontakt-odkazy">Kontakt a weby</a>
         <div class="lang-switch mono" aria-label="Výběr jazyka">
           <a href="cs.html?lang=cs" class="active" title="Čeština">
             <svg class="flag-icon" viewBox="0 0 30 20" aria-hidden="true">
@@ -841,7 +768,7 @@
             </svg>
             <span>CZ</span>
           </a>
-          <a href="index.html?lang=en" title="English">
+          <a href="index.html?lang=en" title="Angličtina">
             <svg class="flag-icon" viewBox="0 0 60 30" aria-hidden="true">
               <rect width="60" height="30" fill="#012169"/>
               <path d="M0,0 L60,30 M60,0 L0,30" stroke="#ffffff" stroke-width="6"/>
@@ -858,83 +785,84 @@
 
   <div class="wrap" id="top">
 
-    <!-- HLAVIČKA NAHOŘE + POČASÍ A HEX SKÓRE VPRAVO -->
+    <!-- HORNÍ HLAVIČKA + POČASÍ A HEX SKÓRE VPRAVO -->
     <div class="hero-split" id="hero-split">
-    <section class="hero-banner">
-      <div class="hero-photo">
-        <img
-          src="fotky/profil.jpg"
-          alt="Ing. František Návara – profilová fotografie"
-        />
-      </div>
-      <div class="hero-left">
-        <div class="hero-name">Ing. František Návara</div>
-        <h1 class="hero-title">Specialista na kybernetickou bezpečnost, počítačové sítě a lektor</h1>
-        <div class="hero-about">
-          <ul class="hero-about-list">
-            <li>Západočeská univerzita v Plzni – Fakulta aplikovaných věd (IVT)</li>
-            <li>Doplňující pedagogické studium dle § 22 zákona č. 563/2004 Sb.</li>
-          </ul>
+      <section class="hero-banner">
+        <div class="hero-photo">
+          <img
+            src="fotky/profil.jpg"
+            alt="Ing. František Návara – profilová fotografie"
+          />
         </div>
-      </div>
-    </section>
-    <aside class="hero-side-panel" id="hero-side-panel" aria-label="Počasí a hexadecimální skóre">
-      <div class="hero-weather mono" id="hero-weather" title="České Budějovice">
-        <span class="hero-weather-icon" id="weather-icon" aria-hidden="true"></span>
-        <span class="hero-weather-data">
-          <span class="hero-weather-temp" id="weather-temp">--°C</span>
-        </span>
-      </div>
-      <div class="hex-score-box mono" id="hex-score-box">
-        <div class="hex-score-row" data-color="#58a6ff" style="color: #58a6ff;">
-          <span class="hex-score-dot" style="background: #58a6ff; color: #58a6ff;"></span>
-          <span class="hex-score-val" id="hex-score-0">0x0</span>
+        <div class="hero-left">
+          <div class="hero-name">Ing. František Návara</div>
+          <h1 class="hero-title">Specialista na kybernetickou bezpečnost, počítačové sítě a lektor</h1>
+          <div class="hero-about">
+            <ul class="hero-about-list">
+              <li>Západočeská univerzita v Plzni – Fakulta aplikovaných věd (ICT)</li>
+              <li>Doplňující pedagogické studium (zákon č. 563/2004 Sb., § 22)</li>
+            </ul>
+          </div>
         </div>
-        <div class="hex-score-row" data-color="#3fb950" style="color: #3fb950;">
-          <span class="hex-score-dot" style="background: #3fb950; color: #3fb950;"></span>
-          <span class="hex-score-val" id="hex-score-1">0x0</span>
+      </section>
+      <aside class="hero-side-panel" id="hero-side-panel" aria-label="Počasí a hexadecimální skóre">
+        <div class="hero-weather mono" id="hero-weather" title="České Budějovice">
+          <span class="hero-weather-icon" id="weather-icon" aria-hidden="true"></span>
+          <span class="hero-weather-data">
+            <span class="hero-weather-temp" id="weather-temp">--°C</span>
+          </span>
         </div>
-        <div class="hex-score-row" data-color="#bc8cff" style="color: #bc8cff;">
-          <span class="hex-score-dot" style="background: #bc8cff; color: #bc8cff;"></span>
-          <span class="hex-score-val" id="hex-score-2">0x0</span>
+        <div class="hex-score-box mono" id="hex-score-box">
+          <div class="hex-score-row" data-color="#58a6ff" style="color: #58a6ff;">
+            <span class="hex-score-dot" style="background: #58a6ff; color: #58a6ff;"></span>
+            <span class="hex-score-val" id="hex-score-0">0x0</span>
+          </div>
+          <div class="hex-score-row" data-color="#3fb950" style="color: #3fb950;">
+            <span class="hex-score-dot" style="background: #3fb950; color: #3fb950;"></span>
+            <span class="hex-score-val" id="hex-score-1">0x0</span>
+          </div>
+          <div class="hex-score-row" data-color="#bc8cff" style="color: #bc8cff;">
+            <span class="hex-score-dot" style="background: #bc8cff; color: #bc8cff;"></span>
+            <span class="hex-score-val" id="hex-score-2">0x0</span>
+          </div>
+          <div class="hex-score-row" data-color="#d29922" style="color: #d29922;">
+            <span class="hex-score-dot" style="background: #d29922; color: #d29922;"></span>
+            <span class="hex-score-val" id="hex-score-3">0x0</span>
+          </div>
+          <div class="hex-score-row" data-color="#ff7b72" style="color: #ff7b72;">
+            <span class="hex-score-dot" style="background: #ff7b72; color: #ff7b72;"></span>
+            <span class="hex-score-val" id="hex-score-4">0x0</span>
+          </div>
         </div>
-        <div class="hex-score-row" data-color="#d29922" style="color: #d29922;">
-          <span class="hex-score-dot" style="background: #d29922; color: #d29922;"></span>
-          <span class="hex-score-val" id="hex-score-3">0x0</span>
-        </div>
-        <div class="hex-score-row" data-color="#ff7b72" style="color: #ff7b72;">
-          <span class="hex-score-dot" style="background: #ff7b72; color: #ff7b72;"></span>
-          <span class="hex-score-val" id="hex-score-4">0x0</span>
-        </div>
-      </div>
-    </aside>
+      </aside>
     </div>
+
     <!-- HLAVNÍ OBSAH -->
     <main class="content">
 
-      <!-- 1. ZNALOSTI Z FIREMNÍHO PROSTŘEDÍ -->
+      <!-- 1. FIREMNÍ IT A INFRASTRUKTURA -->
       <section class="panel" id="firemni-znalosti">
         <div class="panel-head">
           <div class="panel-kicker mono">// 01. FIREMNÍ INFRASTRUKTURA, SÍTĚ, AUTOMATIZACE A VÝVOJ</div>
-          <h2>Znalosti z firemního prostředí</h2>
+          <h2>Firemní IT a infrastruktura</h2>
           <p class="panel-lead">
-            Odborné znalosti a praktické dovednosti ze správy podnikových sítí a serverů, průmyslové automatizace, provozu konektivity a vývoje softwaru.
+            Technické znalosti a praktické zkušenosti se správou podnikových sítí a serverů, průmyslovou automatizací, konektivitou a vývojem softwaru.
           </p>
         </div>
 
         <div class="block-item">
           <div class="block-top">
-            <h3>Správa serverů, Active Directory, sítí a bezpečnosti</h3>
+            <h3>Správa serverů, Active Directory, sítě a bezpečnost</h3>
           </div>
           <ul class="code-bullets">
             <li>Správa serverů Microsoft Windows Server, SQL, MySQL a Exchange</li>
-            <li>Správa Active Directory – správa uživatelů, počítačů, nastavování oprávnění</li>
-            <li>Správa a konfigurace routerů Mikrotik, Cisco</li>
-            <li>Správa a konfigurace firewallu, šifrované kanály IPSec mezi pobočkami</li>
-            <li>Správa antivirového software ESET, RA konzole, Avast</li>
-            <li>Znalost TCP/IP konfigurace, DHCP, DNS, VLAN</li>
-            <li>VPN, OpenVPN vzdálené šifrované připojení</li>
-            <li>Školení bezpečného chování na internetu a ve firemním prostředí (SoSafe)</li>
+            <li>Správa Active Directory – správa uživatelů a počítačů, přístupová oprávnění</li>
+            <li>Správa a konfigurace směrovačů MikroTik a Cisco</li>
+            <li>Správa a konfigurace firewallů, šifrované IPSec site-to-site tunely</li>
+            <li>Správa antivirových řešení: ESET, RA Console, Avast</li>
+            <li>Znalost konfigurace TCP/IP, DHCP, DNS, VLAN</li>
+            <li>Šifrovaný vzdálený přístup VPN a OpenVPN</li>
+            <li>Školení kybernetického povědomí pro bezpečný internet a firemní praxi (SoSafe)</li>
           </ul>
           <div class="pill-row mono">
             <span class="pill">Windows Server</span>
@@ -951,73 +879,73 @@
           </div>
           <ul class="code-bullets">
             <li>Virtualizační prostředí: Hyper-V, VirtualBox</li>
-            <li>Zálohovací systémy Acronis a Veeam, Synology, kamerový systém Surveillance</li>
-            <li>Správa 120 počítačů a notebooků, 20 tiskáren a plotteru, 15 tiskáren etiket</li>
-            <li>Správa software pro etikety Codesoft, FlexLabel</li>
-            <li>Správa 20 Wi-Fi v různých režimech: AP, Client, Bridge, Repeater</li>
-            <li>Správa 70 telefonů VoIP, správa 120 mobilních telefonů Android</li>
-            <li>Správa docházkového a stravovacího systému, mzdového systému</li>
-            <li>Správa monitorování výroby a sledování využití strojů</li>
-            <li>Zavádění robotizace a automatizace výroby</li>
-            <li>Instalace klientů SAP, objednávání spotřebního materiálu v SAP</li>
-            <li>Zavedení a správa software na řízení regálových zakladačů, propojení do systému SAP</li>
-            <li>Zavedení dohledového software pro kalící linky, neutralizační linku</li>
-            <li>Školící kurzy Microsoft Office 365 / Office (Word, PowerPoint, Excel, kontingenční tabulky a makra), ERP, CRM</li>
+            <li>Zálohovací systémy Acronis a Veeam, Synology NAS, kamerový dohledový systém</li>
+            <li>Správa 120 stolních počítačů a notebooků, 20 tiskáren a plotru, 15 tiskáren etiket</li>
+            <li>Správa softwaru pro tisk etiket: Codesoft, FlexLabel</li>
+            <li>Správa 20 Wi-Fi přístupových bodů v různých režimech: AP, Client, Bridge, Repeater</li>
+            <li>Správa 70 VoIP telefonů a 120 mobilních zařízení s Androidem</li>
+            <li>Správa docházkových, stravovacích a mzdových systémů</li>
+            <li>Správa systémů monitorování výroby a sledování vytížení strojů</li>
+            <li>Implementace robotizace a automatizace výroby</li>
+            <li>Instalace SAP klienta a objednávání spotřebního materiálu v SAP</li>
+            <li>Nasazení a správa automatizovaného skladového systému (AS/RS) integrovaného se SAP</li>
+            <li>Nasazení řídicího a dohledového softwaru pro kalicí linky a neutralizační linku</li>
+            <li>Školení Microsoft Office 365 / Office (Word, PowerPoint, Excel, kontingenční tabulky a makra), ERP, CRM</li>
           </ul>
         </div>
 
         <div class="block-item">
           <div class="block-top">
-            <h3>Provoz internetové sítě, datové spoje, vývoj SW a finance</h3>
+            <h3>Provoz ISP sítě, datové spoje, vývoj softwaru a finance</h3>
           </div>
           <ul class="code-bullets">
             <li>Budování a správa bezdrátových, optických a metalických spojů, síťových mostů a VPN</li>
-            <li>Konfigurace síťových prvků Mikrotik, UBNT, routerů, firewallů, ADSL, VDSL, Wi-Fi, TCP/IP</li>
-            <li>Správa datové sítě a pokladen, opravy kabeláže a datových aktivních a pasivních prvků, vzdělávací kurzy obsluhy</li>
-            <li>Programování v C++ (vývoj parserů), Paradox (účetní software), HTML, CSS, PHP, JavaScript, SQL, MySQL (aplikace pro objednávání obědů)</li>
+            <li>Konfigurace síťových zařízení MikroTik a Ubiquiti (UBNT), routerů, firewallů, ADSL, VDSL, Wi-Fi, TCP/IP</li>
+            <li>Správa datových sítí a POS terminálů, opravy strukturované kabeláže a aktivních/pasivních prvků, školení operátorů</li>
+            <li>Programování v C++ (vývoj parseru), Paradox (účetní software), HTML, CSS, PHP, JavaScript, SQL, MySQL (webová aplikace pro objednávání obědů)</li>
             <li>Podvojné účetnictví</li>
           </ul>
         </div>
       </section>
 
-      <!-- 2. ZNALOSTI UPLATNĚNÉ VE ŠKOLSTVÍ -->
+      <!-- 2. DOVEDNOSTI UPLATNĚNÉ VE VÝUCE A ŠKOLENÍCH -->
       <section class="panel" id="skolstvi-znalosti">
         <div class="panel-head">
-          <div class="panel-kicker mono">// 02. VÝUKA, KURZY A LEKTORSTVÍ</div>
-          <h2>Znalosti uplatněné ve školství</h2>
+          <div class="panel-kicker mono">// 02. VÝUKA, KURZY A LEKTORSKÁ ČINNOST</div>
+          <h2>Dovednosti uplatněné ve výuce a školeních</h2>
           <p class="panel-lead">
-            Odborné znalosti využívané při výuce programování, technických témat, kancelářských nástrojů a digitálních médií.
+            Odborné znalosti využívané při výuce programování, technických předmětů, kancelářských nástrojů a digitálních médií.
           </p>
         </div>
 
         <div class="grid-3">
           <div class="subcard">
-            <h3>Programování, weby a databáze</h3>
+            <h3>Programování, web a databáze</h3>
             <ul class="code-bullets">
-              <li>Scratch, Micro:bit – základy algoritmů</li>
+              <li>Scratch, Micro:bit – základy algoritmizace</li>
               <li>Python, C++, Visual C++</li>
               <li>HTML, CSS, JavaScript, PHP</li>
-              <li>Databáze MS Access, MySQL, SQL</li>
+              <li>Databáze: MS Access, MySQL, SQL</li>
             </ul>
           </div>
 
           <div class="subcard">
             <h3>Hardware, grafika, video a kancelář</h3>
             <ul class="code-bullets">
-              <li>Číslicová technika, robotika, Arduino</li>
+              <li>Digitální elektronika, robotika, Arduino</li>
               <li>Rastrová a vektorová grafika: GIMP, Inkscape, FreeCAD</li>
               <li>Digitální fotografie, základy animace, střih videa</li>
-              <li>Word, Excel (všechny obtížnosti), autorská práva</li>
+              <li>Word, Excel (všechny úrovně), autorské právo</li>
             </ul>
           </div>
 
           <div class="subcard">
-            <h3>Odborná výuka a kurzy</h3>
+            <h3>Specializovaná výuka a kurzy</h3>
             <ul class="code-bullets">
-              <li>Informatika, fyzika, matematika a odborné technické předměty</li>
-              <li>Život v digitálním věku a bezpečnost</li>
+              <li>Informatika, fyzika, matematika a technické předměty</li>
+              <li>Život v digitální době a bezpečnost na internetu</li>
               <li>Kurzy MS Excel a MS Windows</li>
-              <li>Odborné vzdělání v informatice a výpočetní technice</li>
+              <li>Odborné vzdělávání v informatice a výpočetní technice</li>
             </ul>
           </div>
         </div>
@@ -1025,12 +953,12 @@
         <div class="lecture-photo-box">
           <img
             src="fotky/vyklad.jpg"
-            alt="Ing. František Návara při lektorském výkladu"
+            alt="Ing. František Návara při výkladu"
           />
           <div class="lecture-caption">
-            <div class="label mono">// lektorský výklad</div>
+            <div class="label mono">// výuka</div>
             <p>
-              Praktický výklad programování a práce s daty během výuky a lektorské činnosti.
+              Praktická výuka programování a zpracování dat v hodinách i na workshopech.
             </p>
           </div>
         </div>
@@ -1047,10 +975,10 @@
           <div class="subcard">
             <h3>Certifikáty a kurzy</h3>
             <ul class="code-bullets">
-              <li>ČSN EN ISO 9001:2009 – Systémy jakosti, materiálové řízení</li>
-              <li>Panduit Network Cabling</li>
+              <li>ČSN EN ISO 9001:2009 – Systémy managementu kvality, materiálové hospodářství</li>
+              <li>Síťová kabeláž Panduit</li>
               <li>MS Windows Server – PVT</li>
-              <li>MS Windows správa – Unipex</li>
+              <li>Správa MS Windows – Unipex</li>
               <li>MS SQL – Jihočeská hospodářská komora, Globis s.r.o.</li>
               <li>MS Windows Server – Jihočeská hospodářská komora, Globis s.r.o.</li>
               <li>JavaScript – Jihočeská hospodářská komora, Globis s.r.o.</li>
@@ -1062,16 +990,16 @@
             <h3>Jazykové znalosti a certifikáty</h3>
             <ul class="code-bullets">
               <li>Čeština (rodilý mluvčí)</li>
-              <li>Angličtina (úroveň B2 – domluvím se v pracovním prostředí)</li>
+              <li>Angličtina (úroveň B2 – plynulá v pracovním prostředí)</li>
               <li>Cambridge Centre – dosažená úroveň B2</li>
-              <li>Intenzivní kurz anglického jazyka</li>
-              <li>Certifikát Cambridge ESOL International – B1</li>
+              <li>Intenzivní jazykový kurz angličtiny</li>
+              <li>Cambridge ESOL International Certificate – B1</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <!-- 4. PROSTOR PRO EMBEDDED VIDEA (YOUTUBE) -->
+      <!-- 4. VLOŽENÁ VIDEA (YOUTUBE) -->
       <section class="panel" id="videa">
         <div class="panel-head">
           <div class="panel-kicker mono">// 04. YOUTUBE EMBED</div>
@@ -1079,49 +1007,36 @@
         </div>
 
         <div class="grid-3">
-
           <div class="yt-card">
             <div class="yt-box">
               <iframe width="560" height="315" src="https://www.youtube.com/embed/WTClwN5G6II?si=f79pNgyLfYOeZUta" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
             <div class="yt-info">
-              <h4>Stavění roborů s dětmi</h4>
-              <p>U nás doma</p>
+              <h4>Stavba robotů s dětmi</h4>
+              <p>Doma</p>
             </div>
           </div>
-
         </div>
       </section>
 
-      <!-- 5. KONTAKTY A ODKAZY NA WEBY NÍŽE -->
+      <!-- 5. KONTAKT A WEBY -->
       <section class="panel" id="kontakt-odkazy">
         <div class="panel-head">
           <div class="panel-kicker mono">// 05. KONTAKT A PROJEKTY</div>
-          <h2>Kontakty a odkazy na weby</h2>
+          <h2>Kontaktní údaje a weby</h2>
         </div>
 
         <div class="contact-grid">
           <div class="subcard">
-            <h3>Kontaktní údaje</h3>
+            <h3>Kontaktní informace</h3>
             <ul class="meta-list">
-              <li>📍 České Budějovice / Šindlovy Dvory</li>
-              <li>📞 <a href="tel:+420737215927">+420 737 215 927</a></li>
-              <li>✉️ <span id="email-slot"></span></li>
-              <li>🚗 Řidičský průkaz: sk. B</li>
+              <li>📍 České Budějovice, Česká republika</li>
             </ul>
           </div>
-
           <div class="subcard">
-            <h3>Odkazy na weby</h3>
+            <h3>Webové stránky</h3>
             <div class="link-stack mono">
-              <a class="ext-link" href="https://bazartip.cz" target="_blank" rel="noopener">
-                <span>bazartip.cz</span>
-                <span class="arr">-&gt;</span>
-              </a>
-              <a class="ext-link" href="https://reality.bazartip.cz" target="_blank" rel="noopener">
-                <span>reality.bazartip.cz</span>
-                <span class="arr">-&gt;</span>
-              </a>
+              <a class="ext-link" href="#top">navara.dev <span class="arr">→</span></a>
             </div>
           </div>
         </div>
@@ -1129,478 +1044,10 @@
 
     </main>
 
+    <footer class="mono">Ing. František Návara</footer>
   </div>
 
-  <footer class="mono">
-    Ing. František Návara · Specialista na kybernetickou bezpečnost, počítačové sítě a lektor
-  </footer>
-
-  <script>
-  (function () {
-    const user = "frantisek.navara";
-    const domain = "volny.cz";
-    const addr = `${user}@${domain}`;
-    const slot = document.getElementById("email-slot");
-    if (slot) {
-      const a = document.createElement("a");
-      a.href = `mailto:${addr}`;
-      a.textContent = addr;
-      slot.replaceWith(a);
-    }
-  })();
-  </script>
-  <script>
-  (function () {
-    const iconEl = document.getElementById("weather-icon");
-    const tempEl = document.getElementById("weather-temp");
-    if (!iconEl || !tempEl) return;
-
-      const labels = {
-        clearDay: "Jasno",
-        clearNight: "Jasná noc",
-        partlyDay: "Polojasno",
-        partlyNight: "Místy oblačno",
-        cloudy: "Zamračeno",
-        fog: "Mlha",
-        rain: "Déšť",
-        snow: "Sněžení",
-        storm: "Bouřka"
-      };
-
-    function renderWeatherIcon(kind) {
-      const sunSvg = `
-        <svg viewBox="0 0 36 36" fill="none">
-          <defs>
-            <radialGradient id="sunGrad" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#FFE066"/>
-              <stop offset="100%" stop-color="#F59F00"/>
-            </radialGradient>
-          </defs>
-          <g stroke="#FFD43B" stroke-width="2.2" stroke-linecap="round">
-            <line x1="18" y1="3.5" x2="18" y2="7.5"/>
-            <line x1="18" y1="28.5" x2="18" y2="32.5"/>
-            <line x1="3.5" y1="18" x2="7.5" y2="18"/>
-            <line x1="28.5" y1="18" x2="32.5" y2="18"/>
-            <line x1="7.7" y1="7.7" x2="10.5" y2="10.5"/>
-            <line x1="25.5" y1="25.5" x2="28.3" y2="28.3"/>
-            <line x1="28.3" y1="7.7" x2="25.5" y2="10.5"/>
-            <line x1="10.5" y1="25.5" x2="7.7" y2="28.3"/>
-          </g>
-          <circle cx="18" cy="18" r="7.5" fill="url(#sunGrad)"/>
-        </svg>`;
-
-      const moonSvg = `
-        <svg viewBox="0 0 36 36" fill="none">
-          <defs>
-            <linearGradient id="moonGrad" x1="8" y1="6" x2="28" y2="30" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFF3BF"/>
-              <stop offset="100%" stop-color="#FCC419"/>
-            </linearGradient>
-          </defs>
-          <path d="M24.5 22.8A10.5 10.5 0 0 1 13.2 11.5c0-2.1.6-4.1 1.7-5.8A11 11 0 1 0 30.3 21.1c-1.7 1.1-3.7 1.7-5.8 1.7Z" fill="url(#moonGrad)"/>
-          <circle cx="27" cy="9.5" r="1.3" fill="#FFF3BF"/>
-          <circle cx="30.5" cy="14" r="0.9" fill="#FFE066"/>
-        </svg>`;
-
-      const cloudSvg = `
-        <svg viewBox="0 0 36 36" fill="none">
-          <defs>
-            <linearGradient id="cloudGrad" x1="6" y1="12" x2="30" y2="28" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#F1F5F9"/>
-              <stop offset="100%" stop-color="#94A3B8"/>
-            </linearGradient>
-          </defs>
-          <path d="M10.5 27h15.5a6.5 6.5 0 0 0 .8-12.95A8.5 8.5 0 0 0 10.4 12.2 5.8 5.8 0 0 0 10.5 27Z" fill="url(#cloudGrad)"/>
-        </svg>`;
-
-      const partlyDaySvg = `
-        <svg viewBox="0 0 36 36" fill="none">
-          <defs>
-            <radialGradient id="pSun" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#FFE066"/>
-              <stop offset="100%" stop-color="#F59F00"/>
-            </radialGradient>
-            <linearGradient id="pCloud" x1="10" y1="15" x2="31" y2="29" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#F8FAFC"/>
-              <stop offset="100%" stop-color="#94A3B8"/>
-            </linearGradient>
-          </defs>
-          <circle cx="13" cy="13" r="6" fill="url(#pSun)"/>
-          <g stroke="#FFD43B" stroke-width="1.8" stroke-linecap="round">
-            <line x1="13" y1="3" x2="13" y2="5.5"/>
-            <line x1="3" y1="13" x2="5.5" y2="13"/>
-            <line x1="5.8" y1="5.8" x2="7.6" y2="7.6"/>
-            <line x1="20.2" y1="5.8" x2="18.4" y2="7.6"/>
-          </g>
-          <path d="M12.5 28h14.2a5.8 5.8 0 0 0 .7-11.55A7.6 7.6 0 0 0 12.6 15 5.2 5.2 0 0 0 12.5 28Z" fill="url(#pCloud)"/>
-        </svg>`;
-
-      const partlyNightSvg = `
-        <svg viewBox="0 0 36 36" fill="none">
-          <path d="M16.5 14.5A6.8 6.8 0 0 1 9.3 7.3c0-1.3.4-2.5 1-3.6A7.2 7.2 0 1 0 20.1 13.5c-1.1.6-2.3 1-3.6 1Z" fill="#FFE066"/>
-          <path d="M12.5 28h14.2a5.8 5.8 0 0 0 .7-11.55A7.6 7.6 0 0 0 12.6 15 5.2 5.2 0 0 0 12.5 28Z" fill="#CBD5E1"/>
-        </svg>`;
-
-      const fogSvg = `
-        <svg viewBox="0 0 36 36" fill="none">
-          <path d="M11 19h14.5a5.5 5.5 0 0 0 .6-10.95A7.2 7.2 0 0 0 12 6.8 4.8 4.8 0 0 0 11 19Z" fill="#94A3B8" opacity="0.85"/>
-          <line x1="7" y1="23" x2="29" y2="23" stroke="#CBD5E1" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="9.5" y1="27.5" x2="26.5" y2="27.5" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>`;
-
-      const rainSvg = `
-        <svg viewBox="0 0 36 36" fill="none">
-          <path d="M10.5 21h15.5a6 6 0 0 0 .7-11.95A7.8 7.8 0 0 0 11.2 7.8 5.2 5.2 0 0 0 10.5 21Z" fill="#94A3B8"/>
-          <g stroke="#58A6FF" stroke-width="2.2" stroke-linecap="round">
-            <line x1="12.5" y1="24.5" x2="10.8" y2="29.5"/>
-            <line x1="18.5" y1="24.5" x2="16.8" y2="29.5"/>
-            <line x1="24.5" y1="24.5" x2="22.8" y2="29.5"/>
-          </g>
-        </svg>`;
-
-      const snowSvg = `
-        <svg viewBox="0 0 36 36" fill="none">
-          <path d="M10.5 20.5h15.5a6 6 0 0 0 .7-11.95A7.8 7.8 0 0 0 11.2 7.3 5.2 5.2 0 0 0 10.5 20.5Z" fill="#CBD5E1"/>
-          <g fill="#E6EDF3">
-            <circle cx="12" cy="25.5" r="1.9"/>
-            <circle cx="18" cy="28" r="1.9"/>
-            <circle cx="24" cy="25.5" r="1.9"/>
-          </g>
-        </svg>`;
-
-      const stormSvg = `
-        <svg viewBox="0 0 36 36" fill="none">
-          <path d="M10.5 20h15.5a6 6 0 0 0 .7-11.95A7.8 7.8 0 0 0 11.2 6.8 5.2 5.2 0 0 0 10.5 20Z" fill="#64748B"/>
-          <polygon points="18.5,17.5 14.5,25 18,25 16.5,31.5 22.5,23.2 19,23.2" fill="#FFD43B"/>
-        </svg>`;
-
-      const map = {
-        clearDay: sunSvg,
-        clearNight: moonSvg,
-        partlyDay: partlyDaySvg,
-        partlyNight: partlyNightSvg,
-        cloudy: cloudSvg,
-        fog: fogSvg,
-        rain: rainSvg,
-        snow: snowSvg,
-        storm: stormSvg
-      };
-      iconEl.innerHTML = map[kind] || cloudSvg;
-    }
-
-    function interpretWeather(code, isDay) {
-      const day = isDay === 1;
-      if (code === 0) {
-        return { kind: day ? "clearDay" : "clearNight", text: day ? labels.clearDay : labels.clearNight };
-      }
-      if (code === 1 || code === 2) {
-        return { kind: day ? "partlyDay" : "partlyNight", text: day ? labels.partlyDay : labels.partlyNight };
-      }
-      if (code === 3) {
-        return { kind: "cloudy", text: labels.cloudy };
-      }
-      if (code === 45 || code === 48) {
-        return { kind: "fog", text: labels.fog };
-      }
-      if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) {
-        return { kind: "rain", text: labels.rain };
-      }
-      if ((code >= 71 && code <= 77) || code === 85 || code === 86) {
-        return { kind: "snow", text: labels.snow };
-      }
-      if (code >= 95) {
-        return { kind: "storm", text: labels.storm };
-      }
-      return { kind: day ? "partlyDay" : "cloudy", text: labels.cloudy };
-    }
-
-    renderWeatherIcon("partlyDay");
-
-    const url = "https://api.open-meteo.com/v1/forecast?latitude=48.9745&longitude=14.4743&current=temperature_2m,weather_code,is_day&timezone=Europe%2FPrague";
-    fetch(url)
-      .then((res) => res.ok ? res.json() : Promise.reject(new Error("HTTP " + res.status)))
-      .then((data) => {
-        const cur = data && data.current;
-        if (!cur) return;
-        const t = typeof cur.temperature_2m === "number" ? Math.round(cur.temperature_2m * 10) / 10 : null;
-        if (t !== null) {
-          tempEl.textContent = `${t}°C`;
-        }
-        const info = interpretWeather(cur.weather_code, cur.is_day);
-        renderWeatherIcon(info.kind);
-      })
-      .catch(() => {
-        renderWeatherIcon("cloudy");
-      });
-  })();
-  </script>
-  <script>
-  (function () {
-    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
-
-    const wrapEl = document.querySelector(".wrap");
-    if (!wrapEl) return;
-
-    const rootStyles = getComputedStyle(document.documentElement);
-    const palette = [
-      rootStyles.getPropertyValue("--c-cyan").trim() || "#58a6ff",
-      rootStyles.getPropertyValue("--c-green").trim() || "#3fb950",
-      rootStyles.getPropertyValue("--c-purple").trim() || "#bc8cff",
-      rootStyles.getPropertyValue("--c-amber").trim() || "#d29922",
-      rootStyles.getPropertyValue("--c-coral").trim() || "#ff7b72"
-    ];
-
-    const scores = [0, 0, 0, 0, 0];
-    const bumpTimers = [null, null, null, null, null];
-
-    function addColorScore(colorIdx) {
-      if (typeof colorIdx !== "number" || colorIdx < 0 || colorIdx >= scores.length) return;
-      scores[colorIdx] += 1;
-      const valEl = document.getElementById("hex-score-" + colorIdx);
-      if (valEl) {
-        valEl.textContent = "0x" + scores[colorIdx].toString(16).toUpperCase();
-        const rowEl = valEl.closest(".hex-score-row");
-        if (rowEl) {
-          rowEl.classList.add("is-bumped");
-          if (bumpTimers[colorIdx]) clearTimeout(bumpTimers[colorIdx]);
-          bumpTimers[colorIdx] = setTimeout(() => {
-            rowEl.classList.remove("is-bumped");
-          }, 260);
-        }
-      }
-    }
-
-    const layer = document.createElement("div");
-    layer.className = "hex-rain-layer mono";
-    layer.setAttribute("aria-hidden", "true");
-    document.body.prepend(layer);
-
-    const drops = [];
-    const count = 26;
-
-    function getSideBounds() {
-      const rect = wrapEl.getBoundingClientRect();
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const topMin = (document.querySelector("header.topbar")?.getBoundingClientRect().bottom || 64) + 8;
-      const outerMargin = 6;
-      const contentGap = -16;
-
-      const leftStart = outerMargin;
-      const leftWidth = (rect.left - contentGap) - leftStart;
-
-      const rightStart = rect.right + contentGap;
-      const rightWidth = (vw - outerMargin) - rightStart;
-
-      return {
-        vh,
-        topMin,
-        left: leftWidth >= 28 ? { start: leftStart, width: leftWidth } : null,
-        right: rightWidth >= 28 ? { start: rightStart, width: rightWidth } : null
-      };
-    }
-
-    function randomHexValue() {
-      const digits = Math.random() < 0.55 ? 4 : (Math.random() < 0.75 ? 3 : 2);
-      const maxVal = Math.pow(16, digits);
-      const minVal = Math.pow(16, digits - 1);
-      return {
-        val: Math.floor(minVal + Math.random() * (maxVal - minVal)),
-        digits,
-        prefix: Math.random() < 0.7 ? "0x" : "#"
-      };
-    }
-
-    function formatHex(drop) {
-      const raw = drop.val.toString(16).toUpperCase().padStart(drop.digits, "0");
-      return drop.prefix + raw;
-    }
-
-    function spawnAtTop(drop, bounds, staggerIndex) {
-      const availableSides = [];
-      if (bounds.left) availableSides.push("left");
-      if (bounds.right) availableSides.push("right");
-
-      if (availableSides.length === 0) {
-        drop.active = false;
-        drop.el.style.opacity = "0";
-        return;
-      }
-
-      drop.active = true;
-      drop.hovered = false;
-      drop.dismissed = false;
-      drop.el.style.transition = "none";
-      drop.el.classList.remove("is-hovered", "is-dismissed");
-
-      const side = availableSides[Math.floor(Math.random() * availableSides.length)];
-      const zone = side === "left" ? bounds.left : bounds.right;
-
-      const fontSize = Math.round((13 + Math.random() * 6) * 1.2);
-      drop.el.style.fontSize = fontSize + "px";
-
-      const cIdx = Math.floor(Math.random() * palette.length);
-      drop.colorIndex = cIdx;
-      drop.el.style.color = palette[cIdx];
-
-      const op = +(0.65 + Math.random() * 0.3).toFixed(2);
-      drop.baseOpacity = op;
-      drop.el.style.opacity = op.toFixed(2);
-
-      const spec = randomHexValue();
-      drop.val = spec.val;
-      drop.digits = spec.digits;
-      drop.prefix = spec.prefix;
-      drop.minVal = Math.pow(16, spec.digits - 1);
-      drop.maxVal = Math.pow(16, spec.digits) - 1;
-      drop.el.textContent = formatHex(drop);
-
-      const actualWidth = drop.el.getBoundingClientRect().width || (fontSize * (drop.digits + drop.prefix.length) * 0.68);
-      drop.driftPhase = Math.random() * Math.PI * 2;
-      drop.driftAmp = 1 + Math.random() * 2.5;
-      const safeSpan = zone.width - actualWidth - drop.driftAmp * 2;
-      if (safeSpan < 4) {
-        drop.minX = zone.start;
-        drop.maxX = Math.max(zone.start, zone.start + zone.width - actualWidth);
-        drop.x = drop.minX;
-      } else {
-        drop.minX = zone.start + drop.driftAmp;
-        drop.maxX = zone.start + zone.width - actualWidth - drop.driftAmp;
-        drop.x = drop.minX + Math.random() * safeSpan;
-      }
-
-      const topOffset = typeof staggerIndex === "number"
-        ? staggerIndex * 28
-        : Math.random() * 140;
-      drop.y = bounds.topMin - 24 - topOffset;
-
-      drop.speed = 24 + Math.random() * 58;
-      drop.stepDir = Math.random() < 0.85 ? -1 : 1;
-      drop.tickInterval = 0.14 + Math.random() * 0.36;
-      drop.tickAccum = Math.random() * drop.tickInterval;
-
-      drop.el.style.transform = `translate3d(${drop.x.toFixed(1)}px, ${drop.y.toFixed(1)}px, 0)`;
-
-      requestAnimationFrame(() => {
-        drop.el.style.transition = "";
-      });
-    }
-
-    const initialBounds = getSideBounds();
-    for (let i = 0; i < count; i++) {
-      const el = document.createElement("span");
-      el.className = "hex-drop";
-      layer.appendChild(el);
-      const drop = {
-        el,
-        active: true,
-        hovered: false,
-        dismissed: false,
-        baseOpacity: 0.45,
-        colorIndex: 0
-      };
-
-      el.addEventListener("pointerenter", () => {
-        if (drop.dismissed) return;
-        drop.hovered = true;
-        el.classList.add("is-hovered");
-      });
-
-      el.addEventListener("pointerleave", () => {
-        drop.hovered = false;
-        el.classList.remove("is-hovered");
-      });
-
-      el.addEventListener("click", (ev) => {
-        ev.stopPropagation();
-        if (drop.dismissed) return;
-        drop.dismissed = true;
-        drop.hovered = false;
-        el.classList.remove("is-hovered");
-        el.classList.add("is-dismissed");
-        addColorScore(drop.colorIndex);
-        // Rozbalení a rozsvícení panelu počasí a skóre až poté, co kliknutí nechá zmizet číslo
-        setTimeout(() => {
-          const heroSplit = document.getElementById("hero-split");
-          const sidePanel = document.getElementById("hero-side-panel");
-          if (heroSplit) heroSplit.classList.add("is-unlocked");
-          if (sidePanel) sidePanel.classList.add("is-unlocked");
-          resetAutoCloseTimer();
-        }, 450);
-      });
-
-      spawnAtTop(drop, initialBounds, i);
-      drops.push(drop);
-    }
-
-    let lastTime = performance.now();
-    function frame(now) {
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
-      lastTime = now;
-
-      const bounds = getSideBounds();
-      for (let i = 0; i < drops.length; i++) {
-        const d = drops[i];
-        if (!bounds.left && !bounds.right) {
-          d.el.style.opacity = "0";
-          continue;
-        }
-        if (!d.active) {
-          spawnAtTop(d, bounds, i);
-        }
-
-        // Po kliknutí (d.dismissed) prvek stále plynule klesá dolů, dokud nezmizí mimo obrazovku
-        const speedFactor = d.hovered ? 0.35 : 1;
-        d.y += d.speed * speedFactor * dt;
-        d.driftPhase += dt * (d.hovered ? 0.6 : 1.6);
-        const rawX = d.x + Math.sin(d.driftPhase) * d.driftAmp;
-        const clampedX = Math.max(d.minX, Math.min(d.maxX, rawX));
-
-        d.tickAccum += dt * (d.hovered ? 1.8 : 1);
-        if (d.tickAccum >= d.tickInterval) {
-          d.tickAccum %= d.tickInterval;
-          const delta = Math.random() < 0.75 ? 1 : (1 + Math.floor(Math.random() * 3));
-          const nextVal = d.val + d.stepDir * delta;
-          if (nextVal < d.minVal || nextVal > d.maxVal) {
-            d.stepDir *= -1;
-          } else {
-            d.val = nextVal;
-          }
-          d.el.textContent = formatHex(d);
-        }
-
-        if (d.y > bounds.vh + 24) {
-          spawnAtTop(d, bounds);
-        } else {
-          const scale = d.hovered ? " scale(1.06)" : "";
-          d.el.style.transform = `translate3d(${clampedX.toFixed(1)}px, ${d.y.toFixed(1)}px, 0)${scale}`;
-        }
-      }
-
-      requestAnimationFrame(frame);
-    }
-
-    let autoCloseTimer = null;
-    function resetAutoCloseTimer() {
-      if (autoCloseTimer) clearTimeout(autoCloseTimer);
-      autoCloseTimer = setTimeout(() => {
-        const heroSplit = document.getElementById("hero-split");
-        const sidePanel = document.getElementById("hero-side-panel");
-        if (heroSplit) heroSplit.classList.remove("is-unlocked");
-        if (sidePanel) sidePanel.classList.remove("is-unlocked");
-      }, 8000);
-    }
-
-    window.addEventListener("resize", () => {
-      const b = getSideBounds();
-      for (let i = 0; i < drops.length; i++) {
-        spawnAtTop(drops[i], b, i);
-      }
-    });
-
-    requestAnimationFrame(frame);
-  })();
-  </script>
+  <script type="module" src="./hex-rain.js"></script>
+  <script type="module" src="./main.js"></script>
 </body>
 </html>
