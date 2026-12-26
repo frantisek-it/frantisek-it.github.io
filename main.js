@@ -1,4 +1,4 @@
-import { Cube } from './Cube.js';
+import { Cube } from './cube.js';
 import { initCubePhotoTexture, rectsOverlap } from './cubePhotoTexture.js';
 
 initCubePhotoTexture('./fotky/myfoto-square.jpg');
@@ -7,6 +7,22 @@ const photoEl = document.querySelector('#hero-split img, .hero-photo img, img[sr
 
 const canvas = document.getElementById('cubeCanvas');
 const ctx = canvas ? canvas.getContext('2d') : null;
+
+let edgeLeft = 0;
+let edgeRight = window.innerWidth;
+
+function setEdges() {
+  const { left, right } = getWrapEdges(window.innerWidth);
+  edgeLeft = left;
+  edgeRight = right;
+}
+
+setEdges();
+window.addEventListener('resize', setEdges, { passive: true });
+
+
+
+
 
 const INITIAL_LABEL = 'Click on me\nView OOP';
 const RESPAWN_LABEL = 'Click on me\nTeach me OOP';
@@ -54,11 +70,23 @@ function getSafeCenterX(width) {
   return marginX + safeWidth * 0.5;
 }
 
+function getWrapEdges(width) {
+  const wrap = document.querySelector('.wrap');
+  const wrapWidth = wrap ? wrap.clientWidth : Math.min(width, 1200);
+  const side = Math.max(0, (width - wrapWidth) * 0.5);
+  return {
+    left: side+50,
+    right: width - side -50
+  };
+}
+
 function keepCubesInsideSafeZone(width, height) {
-  const marginX = getHexMarginX(width);
   const padding = 32;
-  const minX = marginX + padding;
-  const maxX = width - marginX - padding;
+  const { left, right } = getWrapEdges(width);
+
+  // Na úzkých obrazovkách (pod 780 px) neomezuj okraje do sloupce
+  const minX = width < 780 ? padding : left + padding;
+  const maxX = width < 780 ? width - padding : right - padding;
   const minY = 84;
   const maxY = height - padding;
 
@@ -102,8 +130,8 @@ window.addEventListener('resize', () => {
 let lastTime = performance.now();
 
 function getShrinkRate(cubeCount) {
-  const baseRate = 0.012;
-  return baseRate + cubeCount * 0.004;
+  const baseRate = 0.030;
+  return baseRate + cubeCount * 0.000;
 }
 
 function animate(now) {

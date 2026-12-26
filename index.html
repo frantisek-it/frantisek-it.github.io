@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,6 +18,8 @@
         localStorage.setItem("site_lang", "en");
       }
     })();
+
+
   </script>
   <style>
     :root {
@@ -37,7 +40,9 @@
       --radius: 14px;
     }
 
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -172,7 +177,7 @@
       border-radius: 2px;
       display: inline-block;
       flex-shrink: 0;
-      box-shadow: 0 0 0 1px rgba(255,255,255,0.15);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15);
     }
 
     /* Main container */
@@ -670,11 +675,13 @@
       .hero-split {
         flex-direction: column;
       }
+
       aside.hero-side-panel {
         max-height: 0;
         padding-top: 0;
         padding-bottom: 0;
       }
+
       aside.hero-side-panel.is-unlocked {
         max-width: none;
         max-height: 260px;
@@ -684,6 +691,7 @@
         align-items: center;
         justify-content: space-between;
       }
+
       .hero-weather {
         width: auto;
         flex-direction: row;
@@ -691,6 +699,7 @@
         gap: 0.55rem;
         padding: 0.45rem 0.7rem;
       }
+
       .hero-weather-data {
         align-items: flex-start;
       }
@@ -702,16 +711,20 @@
         align-items: flex-start;
         padding: 1.4rem;
       }
+
       .hero-photo {
         margin-left: 0;
         width: 128px;
       }
+
       .hero-title {
         font-size: 1.45rem;
       }
+
       .lecture-photo-box {
         grid-template-columns: 1fr;
       }
+
       .lang-switch {
         margin-left: 0;
         padding-left: 0;
@@ -720,6 +733,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <canvas id="cubeCanvas" aria-hidden="true"></canvas>
@@ -738,19 +752,19 @@
         <div class="lang-switch mono" aria-label="Language selection">
           <a href="cs.html?lang=cs" title="Czech">
             <svg class="flag-icon" viewBox="0 0 30 20" aria-hidden="true">
-              <rect width="30" height="10" fill="#ffffff"/>
-              <rect y="10" width="30" height="10" fill="#d7141a"/>
-              <polygon points="0,0 15,10 0,20" fill="#11457e"/>
+              <rect width="30" height="10" fill="#ffffff" />
+              <rect y="10" width="30" height="10" fill="#d7141a" />
+              <polygon points="0,0 15,10 0,20" fill="#11457e" />
             </svg>
             <span>CZ</span>
           </a>
           <a href="index.html?lang=en" class="active" title="English">
             <svg class="flag-icon" viewBox="0 0 60 30" aria-hidden="true">
-              <rect width="60" height="30" fill="#012169"/>
-              <path d="M0,0 L60,30 M60,0 L0,30" stroke="#ffffff" stroke-width="6"/>
-              <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3"/>
-              <path d="M30,0 v30 M0,15 h60" stroke="#ffffff" stroke-width="10"/>
-              <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
+              <rect width="60" height="30" fill="#012169" />
+              <path d="M0,0 L60,30 M60,0 L0,30" stroke="#ffffff" stroke-width="6" />
+              <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3" />
+              <path d="M30,0 v30 M0,15 h60" stroke="#ffffff" stroke-width="10" />
+              <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6" />
             </svg>
             <span>EN</span>
           </a>
@@ -765,10 +779,7 @@
     <div class="hero-split" id="hero-split">
       <section class="hero-banner">
         <div class="hero-photo">
-          <img
-            src="fotky/profil.jpg"
-            alt="Ing. František Návara – profile photo"
-          />
+          <img src="fotky/profil.jpg" alt="Ing. František Návara – profile photo" />
         </div>
         <div class="hero-left">
           <div class="hero-name">Ing. František Návara</div>
@@ -819,10 +830,12 @@
       <!-- 1. CORPORATE IT & INFRASTRUCTURE -->
       <section class="panel" id="firemni-znalosti">
         <div class="panel-head">
-          <div class="panel-kicker mono">// 01. ENTERPRISE INFRASTRUCTURE, NETWORKING, AUTOMATION &amp; DEVELOPMENT</div>
+          <div class="panel-kicker mono">// 01. ENTERPRISE INFRASTRUCTURE, NETWORKING, AUTOMATION &amp; DEVELOPMENT
+          </div>
           <h2>Corporate IT &amp; Infrastructure</h2>
           <p class="panel-lead">
-            Technical expertise and hands-on experience in enterprise network and server administration, industrial automation, connectivity operations, and software development.
+            Technical expertise and hands-on experience in enterprise network and server administration, industrial
+            automation, connectivity operations, and software development.
           </p>
         </div>
 
@@ -864,9 +877,11 @@
             <li>Administration of production monitoring and machine utilization tracking systems</li>
             <li>Implementation of manufacturing robotization and automation</li>
             <li>SAP client installation and ordering of consumables in SAP</li>
-            <li>Deployment and administration of automated storage &amp; retrieval (AS/RS) software integrated with SAP</li>
+            <li>Deployment and administration of automated storage &amp; retrieval (AS/RS) software integrated with SAP
+            </li>
             <li>Deployment of supervisory control software for hardening lines and a neutralization line</li>
-            <li>Training courses in Microsoft Office 365 / Office (Word, PowerPoint, Excel, pivot tables &amp; macros), ERP, CRM</li>
+            <li>Training courses in Microsoft Office 365 / Office (Word, PowerPoint, Excel, pivot tables &amp; macros),
+              ERP, CRM</li>
           </ul>
         </div>
 
@@ -876,9 +891,12 @@
           </div>
           <ul class="code-bullets">
             <li>Building and managing wireless, fiber-optic, and metallic links, network bridges, and VPNs</li>
-            <li>Configuration of MikroTik and Ubiquiti (UBNT) network devices, routers, firewalls, ADSL, VDSL, Wi-Fi, TCP/IP</li>
-            <li>Administration of data networks and POS terminals, repair of structured cabling and active/passive network components, operator training courses</li>
-            <li>Programming in C++ (parser development), Paradox (accounting software), HTML, CSS, PHP, JavaScript, SQL, MySQL (lunch ordering web application)</li>
+            <li>Configuration of MikroTik and Ubiquiti (UBNT) network devices, routers, firewalls, ADSL, VDSL, Wi-Fi,
+              TCP/IP</li>
+            <li>Administration of data networks and POS terminals, repair of structured cabling and active/passive
+              network components, operator training courses</li>
+            <li>Programming in C++ (parser development), Paradox (accounting software), HTML, CSS, PHP, JavaScript, SQL,
+              MySQL (lunch ordering web application)</li>
             <li>Double-entry bookkeeping</li>
           </ul>
         </div>
@@ -890,7 +908,8 @@
           <div class="panel-kicker mono">// 02. TEACHING, COURSES &amp; LECTURING</div>
           <h2>Skills Applied in Education &amp; Training</h2>
           <p class="panel-lead">
-            Subject-matter expertise applied in teaching programming, technical subjects, office productivity tools, and digital media.
+            Subject-matter expertise applied in teaching programming, technical subjects, office productivity tools, and
+            digital media.
           </p>
         </div>
 
@@ -927,10 +946,7 @@
         </div>
 
         <div class="lecture-photo-box">
-          <img
-            src="fotky/vyklad.jpg"
-            alt="Ing. František Návara lecturing"
-          />
+          <img src="fotky/vyklad.jpg" alt="Ing. František Návara lecturing" />
           <div class="lecture-caption">
             <div class="label mono">// lecturing</div>
             <p>
@@ -985,7 +1001,10 @@
         <div class="grid-3">
           <div class="yt-card">
             <div class="yt-box">
-              <iframe width="560" height="315" src="https://www.youtube.com/embed/WTClwN5G6II?si=f79pNgyLfYOeZUta" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              <iframe width="560" height="315" src="https://www.youtube.com/embed/WTClwN5G6II?si=f79pNgyLfYOeZUta"
+                title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
             <div class="yt-info">
               <h4>Building Robots with Kids</h4>
@@ -1007,12 +1026,17 @@
             <h3>Contact Information</h3>
             <ul class="meta-list">
               <li>📍 České Budějovice, Czech Republic</li>
+              <li>✉️ Email: <a id="js-link" href="#"></a></li>
+              <li>📞 Tel: <a href="tel:+420737215927">737 215 927</a></li>
             </ul>
           </div>
           <div class="subcard">
             <h3>Websites</h3>
             <div class="link-stack mono">
-              <a class="ext-link" href="#top">navara.dev <span class="arr">→</span></a>
+              <a class="ext-link" href="http://bazartip.cz">bazartip.cz<span class="arr">→</span></a>
+            </div>
+            <div class="link-stack mono">
+              <a class="ext-link" href="http://reality.bazartip.cz">reality.bazartip.cz<span class="arr">→</span></a>
             </div>
           </div>
         </div>
@@ -1026,4 +1050,17 @@
   <script type="module" src="./hex-rain.js"></script>
   <script type="module" src="./main.js"></script>
 </body>
+<script>
+  const user = ['frantisek', 'navara'].join('.');
+  const domain = ['volny', 'cz'].join('.');
+  const email = `${user}@${domain}`;
+  const el = document.getElementById('js-link');
+  if (el) {
+    el.textContent = email;
+    if (el.tagName === 'A') {
+      el.href = `mailto:${email}`;
+    }
+  }
+</script>
+
 </html>
