@@ -1031,12 +1031,18 @@
             <h3>Kontaktní informace</h3>
             <ul class="meta-list">
               <li>📍 České Budějovice, Česká republika</li>
+              <li>✉️ Email: <a id="js-link" href="#"></a></li>
+              <li>📞 Tel: <a href="tel:+420737215927">737 215 927</a></li>
+
             </ul>
           </div>
           <div class="subcard">
             <h3>Webové stránky</h3>
             <div class="link-stack mono">
-              <a class="ext-link" href="#top">navara.dev <span class="arr">→</span></a>
+              <a class="ext-link" href="http://bazartip.cz">bazartip.cz<span class="arr">→</span></a>
+            </div>
+            <div class="link-stack mono">
+              <a class="ext-link" href="http://reality.bazartip.cz">reality.bazartip.cz<span class="arr">→</span></a>
             </div>
           </div>
         </div>
@@ -1050,4 +1056,16 @@
   <script type="module" src="./hex-rain.js"></script>
   <script type="module" src="./main.js"></script>
 </body>
+<script>
+  const user = ['frantisek', 'navara'].join('.');
+  const domain = ['volny', 'cz'].join('.');
+  const email = `${user}@${domain}`;
+  const el = document.getElementById('js-link');
+  if (el) {
+    el.textContent = email;
+    if (el.tagName === 'A') {
+      el.href = `mailto:${email}`;
+    }
+  }
+</script>
 </html>
