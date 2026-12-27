@@ -367,9 +367,9 @@ export function initHexRain() {
   let destroyed = false;
 
   function applyDropAppearance(el, drop) {
-    const size = Math.round(11 + Math.random() * 13);
+    const size = Math.round(12 + Math.random() * 13);
     el.style.fontSize = `${size}px`;
-    el.style.opacity = (0.45 + Math.random() * 0.45).toFixed(2);
+    el.style.opacity = (0.50 + Math.random() * 0.45).toFixed(2);
     drop.speed = 38 + (size - 11) * 4.5 + Math.random() * 26;
     drop.decrementRate = 2 + Math.random() * 2.3;
   }
