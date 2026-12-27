@@ -6,7 +6,7 @@ const WEATHER_TTL_MS = 15 * 60 * 1000;
 const HOVER_SPEED_FACTOR = 0.15;
 
 const SPAWN_MIN_MS = 320;
-const SPAWN_MAX_MS = 780;
+const SPAWN_MAX_MS = 600;
 
 const PALETTE = [
   '#58a6ff',
@@ -361,13 +361,13 @@ export function initHexRain() {
     }
   }
 
-  const maxDrops = window.innerWidth < 780 ? 18 : 36;
+  const maxDrops = window.innerWidth < 780 ? 30 : 60;
   const drops = [];
   let spawnTimerId = 0;
   let destroyed = false;
 
   function applyDropAppearance(el, drop) {
-    const size = Math.round(11 + Math.random() * 11);
+    const size = Math.round(11 + Math.random() * 13);
     el.style.fontSize = `${size}px`;
     el.style.opacity = (0.45 + Math.random() * 0.45).toFixed(2);
     drop.speed = 38 + (size - 11) * 4.5 + Math.random() * 26;
