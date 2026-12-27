@@ -5,6 +5,9 @@ const WEATHER_CACHE_KEY = 'navara_weather_cb_v1';
 const WEATHER_TTL_MS = 15 * 60 * 1000;
 const HOVER_SPEED_FACTOR = 0.15;
 
+const SPAWN_MIN_MS = 320;
+const SPAWN_MAX_MS = 780;
+
 const PALETTE = [
   '#58a6ff',
   '#3fb950',
@@ -193,7 +196,6 @@ function bumpScoreRow(el) {
   const row = el?.closest('.hex-score-row');
   if (!row) return;
   row.classList.remove('is-bumped');
-  // Vynutí přepočet animace, aby záblesk proběhl i při rychlém naklikání
   void row.offsetWidth;
   row.classList.add('is-bumped');
 }
@@ -253,12 +255,10 @@ async function initWeather() {
   }
 }
 
-function randomHexValue(len = 2) {
-  let out = '0x';
-  for (let i = 0; i < len; i++) {
-    out += HEX_CHARS[Math.floor(Math.random() * HEX_CHARS.length)];
-  }
-  return out;
+function formatHex(value, digits = 2) {
+  const mod = 1 << (digits * 4);
+  const normalized = ((value % mod) + mod) % mod;
+  return `0x${normalized.toString(16).toUpperCase().padStart(digits, '0')}`;
 }
 
 function getSideBounds(width) {
@@ -361,36 +361,56 @@ export function initHexRain() {
     }
   }
 
-  const dropCount = window.innerWidth < 780 ? 12 : 24;
+  const maxDrops = window.innerWidth < 780 ? 18 : 36;
   const drops = [];
+  let spawnTimerId = 0;
+  let destroyed = false;
 
   function applyDropAppearance(el, drop) {
     const size = Math.round(11 + Math.random() * 11);
     el.style.fontSize = `${size}px`;
     el.style.opacity = (0.45 + Math.random() * 0.45).toFixed(2);
     drop.speed = 38 + (size - 11) * 4.5 + Math.random() * 26;
+    drop.decrementRate = 2 + Math.random() * 2.3;
   }
 
-  for (let i = 0; i < dropCount; i++) {
-    const colorIndex = i % PALETTE.length;
+  function removeDrop(drop) {
+    const idx = drops.indexOf(drop);
+    if (idx !== -1) drops.splice(idx, 1);
+    drop.el.remove();
+  }
+
+  function spawnDrop() {
+    if (destroyed) return;
+    if (drops.length >= maxDrops) return;
+
+    const w = window.innerWidth;
+    const colorIndex = Math.floor(Math.random() * PALETTE.length);
     const color = PALETTE[colorIndex];
+    const startValue = 0x40 + Math.floor(Math.random() * 0xC0);
+
     const el = document.createElement('span');
     el.className = 'hex-drop';
-    el.textContent = randomHexValue(2);
     el.style.color = color;
     layer.appendChild(el);
 
     const drop = {
       el,
       colorIndex,
-      x: randomSideX(window.innerWidth),
-      y: -Math.random() * window.innerHeight,
+      x: randomSideX(w),
+      y: -24,
       speed: 55,
       speedFactor: 1,
       hovered: false,
-      mutateTimer: 0.4 + Math.random() * 1.4,
+      digits: 2,
+      value: startValue,
+      decrementRate: 2.5,
+      decAccum: 0,
     };
+
     applyDropAppearance(el, drop);
+    drop.el.textContent = formatHex(startValue, drop.digits);
+    drop.el.style.transform = `translate3d(${drop.x.toFixed(1)}px, ${drop.y.toFixed(1)}px, 0)`;
 
     el.addEventListener('pointerenter', () => {
       drop.hovered = true;
@@ -408,17 +428,19 @@ export function initHexRain() {
       openPanel();
       renderScores();
       bumpScoreRow(colorEls[drop.colorIndex]);
-
-      drop.hovered = false;
-      drop.speedFactor = 1;
-      el.classList.remove('is-hovered');
-      drop.y = -28;
-      drop.x = randomSideX(window.innerWidth);
-      drop.el.textContent = randomHexValue(2);
-      applyDropAppearance(drop.el, drop);
+      removeDrop(drop);
     });
 
     drops.push(drop);
+  }
+
+  function scheduleNextSpawn() {
+    if (destroyed) return;
+    const delay = SPAWN_MIN_MS + Math.random() * (SPAWN_MAX_MS - SPAWN_MIN_MS);
+    spawnTimerId = window.setTimeout(() => {
+      spawnDrop();
+      scheduleNextSpawn();
+    }, delay);
   }
 
   window.addEventListener('cube:hit', (event) => {
@@ -443,32 +465,39 @@ export function initHexRain() {
   let lastTime = performance.now();
 
   function tick(now) {
+    if (destroyed) return;
+
     const dt = Math.min(0.05, Math.max(0, (now - lastTime) / 1000));
     lastTime = now;
 
     const h = window.innerHeight;
-    const w = window.innerWidth;
 
-    for (const drop of drops) {
+    for (let i = drops.length - 1; i >= 0; i--) {
+      const drop = drops[i];
+
       const targetFactor = drop.hovered ? HOVER_SPEED_FACTOR : 1;
       const blend = Math.min(1, dt * (drop.hovered ? 12 : 4));
       drop.speedFactor += (targetFactor - drop.speedFactor) * blend;
 
       drop.y += drop.speed * drop.speedFactor * dt;
-      drop.mutateTimer -= dt * (drop.hovered ? 0.35 : 1);
 
-      if (drop.mutateTimer <= 0) {
-        drop.el.textContent = randomHexValue(2);
-        drop.mutateTimer = 0.5 + Math.random() * 1.6;
+      drop.decAccum += drop.decrementRate * drop.speedFactor * dt;
+      if (drop.decAccum >= 1) {
+        const steps = Math.floor(drop.decAccum);
+        drop.decAccum -= steps;
+        drop.value -= steps;
+
+        const maxVal = 1 << (drop.digits * 4);
+        if (drop.value < 0) {
+          drop.value = ((drop.value % maxVal) + maxVal) % maxVal;
+        }
+        drop.el.textContent = formatHex(drop.value, drop.digits);
       }
 
       if (drop.y > h + 24) {
-        drop.y = -24;
-        drop.x = randomSideX(w);
-        drop.hovered = false;
-        drop.speedFactor = 1;
-        drop.el.classList.remove('is-hovered');
-        applyDropAppearance(drop.el, drop);
+        drop.el.remove();
+        drops.splice(i, 1);
+        continue;
       }
 
       drop.el.style.transform = `translate3d(${drop.x.toFixed(1)}px, ${drop.y.toFixed(1)}px, 0)`;
@@ -478,12 +507,16 @@ export function initHexRain() {
   }
 
   renderScores();
+  spawnDrop();
+  scheduleNextSpawn();
   rafId = window.requestAnimationFrame(tick);
 
   const state = {
     openPanel,
     destroy() {
+      destroyed = true;
       window.clearTimeout(autoCloseTimer);
+      window.clearTimeout(spawnTimerId);
       window.cancelAnimationFrame(rafId);
       layer.remove();
       delete window.__hexRainState;
