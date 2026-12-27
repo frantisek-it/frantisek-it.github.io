@@ -7,7 +7,9 @@
   <title>Ing. František Návara | Cybersecurity Specialist, Computer Networks & Lecturer</title>
   <link rel="alternate" hreflang="cs" href="cs.html" />
   <link rel="alternate" hreflang="en" href="index.html" />
-  <script>
+  <link rel="stylesheet" href="./ssh-lab.css" />
+<script type="module" src="ssh-lab.js"></script>
+<script>
     (function () {
       const params = new URLSearchParams(window.location.search);
       const forcedLang = params.get("lang");
@@ -120,7 +122,7 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.4rem 1.1rem;
+      gap: 0.4rem 0.8rem;
     }
 
     nav.nav a {
@@ -731,6 +733,8 @@
         border-left: none;
       }
     }
+
+  
   </style>
 </head>
 
@@ -747,7 +751,7 @@
         <a href="#firemni-znalosti">Corporate IT &amp; Infrastructure</a>
         <a href="#skolstvi-znalosti">Teaching &amp; Training</a>
         <a href="#certifikaty">Certificates</a>
-        <a href="#videa">YouTube Videos</a>
+        <a href="#videa">Videos</a>
         <a href="#kontakt-odkazy">Contact &amp; Websites</a>
         <div class="lang-switch mono" aria-label="Language selection">
           <a href="cs.html?lang=cs" title="Czech">
@@ -769,6 +773,14 @@
             <span>EN</span>
           </a>
         </div>
+<div class="lang-switch mono" aria-label="Language selection">
+          <button type="button" class="ssh-trigger" id="ssh-open-btn" title="Open read-only SSH lab">
+            <span>&gt;_ SSH</span>
+          </button>
+
+        </div>
+
+
       </nav>
     </div>
   </header>
@@ -1049,6 +1061,25 @@
 
   <script type="module" src="./hex-rain.js"></script>
   <script type="module" src="./main.js"></script>
+
+<div class="ssh-backdrop" id="ssh-backdrop" role="dialog" aria-modal="true" aria-label="SSH simulation">
+    <div class="ssh-window mono" id="ssh-window">
+      <div class="ssh-titlebar" id="ssh-titlebar">
+        <div class="ssh-title"><span>ssh</span> guest@gateway-sim — read-only lab</div>
+        <div class="ssh-controls">
+          <button type="button" id="ssh-max-btn" title="Maximize">□</button>
+          <button type="button" id="ssh-close-btn" title="Close">×</button>
+        </div>
+      </div>
+      <div class="ssh-screen" id="ssh-screen"></div>
+      <form class="ssh-input-row" id="ssh-form">
+        <span class="ssh-prompt" id="ssh-prompt">guest@gateway:~$</span>
+        <input class="ssh-input mono" id="ssh-input" type="text" autocomplete="off" spellcheck="false" />
+      </form>
+    </div>
+  </div>
+
+
 </body>
 <script>
   const user = ['frantisek', 'navara'].join('.');
