@@ -49,27 +49,27 @@ const I18N = {
       'TUN/TAP device tun0 opened (192.168.10.200/24)',
       'Initialization Sequence Completed'
     ],
-    motd: [
-      'Pouze pro autorizovaný přístup. Relace se zaznamenává.',
-      'Nápověda: help | help <příkaz> | <příkaz> -h | <příkaz> --help | ?'
+motd: [
+      'Authorized access only. Session activity is logged.',
+      'Help syntax: help | help <cmd> | <cmd> -h | <cmd> --help | ?'
     ].join('\n') + '\n',
     helpTable: [
-      'PŘÍKAZ        - POPIS',
-      'ls [cesta]    - výpis souborů a adresářů',
-      'cd [cesta]    - změna aktuálního adresáře',
-      'pwd           - výpis aktuální cesty',
-      'cat <soubor>  - výpis obsahu souboru',
-      'grep <v> <s>  - vyhledání výrazu v souboru',
-      'clear         - vyčištění obrazovky',
-      'ip <podpřík>  - síťový stack (a|addr, r|route, neigh)',
-      'arp           - ARP / tabulka sousedů',
-      'dig <host>    - DNS dotaz',
-      'host <host>   - překlad názvu na IP',
-      'ping <cíl>    - ověření dostupnosti (ICMP)',
-      'nmap <cíl>    - sken TCP portů',
-      'ssh <u@cíl>   - připojení na vzdálené zařízení',
-      'man <příkaz>  - stručná dokumentace',
-      'help          - vypíše tuto tabulku příkazů'
+      'COMMAND       - DESCRIPTION',
+      'ls [path]     - list files and directories',
+      'cd [path]     - change current directory',
+      'pwd           - print current directory',
+      'cat <file>    - display file contents',
+      'grep <p> <f>  - search pattern in file',
+      'clear         - clear terminal screen',
+      'ip <subcmd>   - network stack (a|addr, r|route, neigh)',
+      'arp           - neighbor / ARP table',
+      'dig <host>    - DNS lookup',
+      'host <host>   - DNS resolution',
+      'ping <target> - ICMP reachability check',
+      'nmap <target> - TCP port scan',
+      'ssh <u@host>  - connect to remote device',
+      'man <cmd>     - manual stub',
+      'help          - show this command table'
     ].join('\n') + '\n',
     roError: '% Command authorization failed\n',
     denied: (u, h) => `${u}@${h}: Permission denied (publickey,password).\n`,
